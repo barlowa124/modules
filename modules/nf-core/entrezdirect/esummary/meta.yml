@@ -31,12 +31,10 @@ input:
           e.g. [ id:'test', single_end:false ]
     - uid:
         type: string
-        description: Unique Identifier (UID) of record in NCBI database. Cannot be
-          used at the same time as uids_file
+        description: Unique Identifier (UID) of record in NCBI database. Cannot be used at the same time as uids_file
     - uids_file:
         type: file
-        description: Text file containing multiple UIDs. Cannot be used at the
-          same time as uid.
+        description: Text file containing multiple UIDs. Cannot be used at the same time as uid.
         ontologies: []
   - database:
       type: string
@@ -79,3 +77,27 @@ authors:
   - "@alxndrdiaz"
 maintainers:
   - "@alxndrdiaz"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/entrez-direct:26.0--8c35135301fd69ff
+      build_id: bd-8c35135301fd69ff_19
+      scan_id: sc-41c2d1fa03d5b28a_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/entrez-direct:26.0--38485d6cd38622bc
+      build_id: bd-38485d6cd38622bc_19
+      scan_id: sc-9b88d0880568d7bf_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/entrez-direct:26.0--65bad401940d1841
+      build_id: bd-65bad401940d1841_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/98/984779c742f0e99eb6fd00c978bab80c36afa47e42cc84f55ebd878079149de4/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/entrez-direct:26.0--0772bfd97804e99d
+      build_id: bd-0772bfd97804e99d_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/80/803955589754e3cc3721fdbd9ce755465dbdb42c264af96db1c107130d4a1c33/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/entrezdirect/esummary/.conda-lock/linux_amd64-bd-8c35135301fd69ff_19.txt
+    linux/arm64:
+      lock_file: modules/nf-core/entrezdirect/esummary/.conda-lock/linux_arm64-bd-38485d6cd38622bc_19.txt

@@ -6,9 +6,9 @@ process ENTREZDIRECT_ESEARCH {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/entrez-direct:16.2--he881be0_1':
-        'quay.io/biocontainers/entrez-direct:16.2--he881be0_1' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/98/984779c742f0e99eb6fd00c978bab80c36afa47e42cc84f55ebd878079149de4/data'
+        : 'community.wave.seqera.io/library/entrez-direct:26.0--8c35135301fd69ff'}"
 
     input:
     tuple val(meta), val(term)
