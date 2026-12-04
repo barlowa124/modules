@@ -7,8 +7,8 @@ process FALCO {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/falco:1.2.5--h077b44d_0'
-        : 'quay.io/biocontainers/falco:1.2.5--h077b44d_0'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a7/a7660680e1d8ff33651d535684c24ee183e1e090a0690bc39f0e5484987c95d6/data'
+        : 'community.wave.seqera.io/library/falco:2.0.3--0cebe6738f70c8ba'}"
 
     input:
     tuple val(meta), path(reads)

@@ -7,8 +7,7 @@ keywords:
   - fastq
 tools:
   - falco:
-      description: "falco is a drop-in C++ implementation of FastQC to assess the quality
-        of sequence reads."
+      description: "falco is a drop-in C++ implementation of FastQC to assess the quality of sequence reads."
       homepage: "https://falco.readthedocs.io/"
       documentation: "https://falco.readthedocs.io/"
       doi: "10.12688/f1000research.21142.2"
@@ -83,3 +82,27 @@ authors:
   - "@lucacozzuto"
 maintainers:
   - "@lucacozzuto"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/falco:2.0.3--0cebe6738f70c8ba
+      build_id: bd-0cebe6738f70c8ba_1
+      scan_id: sc-44e8cc7eea74a86a_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/falco:2.0.3--8e6e490859b0d184
+      build_id: bd-8e6e490859b0d184_9
+      scan_id: sc-feb5b6a5d5e53cbf_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/falco:2.0.3--44e821701f45cf63
+      build_id: bd-44e821701f45cf63_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a7/a7660680e1d8ff33651d535684c24ee183e1e090a0690bc39f0e5484987c95d6/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/falco:2.0.3--1d145cd02a444286
+      build_id: bd-1d145cd02a444286_9
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b9/b97f314e7bc1ae3883b6d6497a9c037e2a0c24c69f7b6d150ee0d17cdb574c74/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/falco/.conda-lock/linux_amd64-bd-0cebe6738f70c8ba_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/falco/.conda-lock/linux_arm64-bd-8e6e490859b0d184_9.txt
