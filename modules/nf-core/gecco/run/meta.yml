@@ -1,7 +1,5 @@
 name: "gecco_run"
-description: GECCO is a fast and scalable method for identifying putative novel
-  Biosynthetic Gene Clusters (BGCs) in genomic and metagenomic data using
-  Conditional Random Fields (CRFs).
+description: GECCO is a fast and scalable method for identifying putative novel Biosynthetic Gene Clusters (BGCs) in genomic and metagenomic data using Conditional Random Fields (CRFs).
 keywords:
   - bgc
   - detection
@@ -25,8 +23,7 @@ input:
           e.g. [ id:'test', single_end:false ]
     - input:
         type: file
-        description: A genomic file containing one or more sequences as input.
-          Input type is any supported by Biopython (fasta, gbk, etc.)
+        description: A genomic file containing one or more sequences as input. Input type is any supported by Biopython (fasta, gbk, etc.)
         pattern: "*"
         ontologies: []
     - hmm:
@@ -37,8 +34,7 @@ input:
           - edam: http://edamontology.org/format_1370
   - model_dir:
       type: directory
-      description: Path to an alternative CRF (Conditional Random Fields) module
-        to use
+      description: Path to an alternative CRF (Conditional Random Fields) module to use
 output:
   genes:
     - - meta:
@@ -48,8 +44,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.genes.tsv":
           type: file
-          description: TSV file containing detected/predicted genes with BGC
-            probability scores. Will not be generated if no hits are found.
+          description: TSV file containing detected/predicted genes with BGC probability scores. Will not be generated if no hits are found.
           pattern: "*.genes.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475
@@ -73,8 +68,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.clusters.tsv":
           type: file
-          description: TSV file containing coordinates of predicted clusters and
-            BGC types.  Will not be generated if no hits are found.
+          description: TSV file containing coordinates of predicted clusters and BGC types.  Will not be generated if no hits are found.
           pattern: "*.clusters.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475
@@ -86,8 +80,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*_cluster_*.gbk":
           type: file
-          description: Per cluster GenBank file (if found) containing sequence
-            with annotations. Will not be generated if no hits are found.
+          description: Per cluster GenBank file (if found) containing sequence with annotations. Will not be generated if no hits are found.
           pattern: "*.gbk"
           ontologies:
             - edam: "http://edamontology.org/format_1936"
@@ -99,8 +92,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.json":
           type: file
-          description: AntiSMASH v6 sideload JSON file (if --antismash-sideload)
-            supplied. Will not be generated if no hits are found.
+          description: AntiSMASH v6 sideload JSON file (if --antismash-sideload) supplied. Will not be generated if no hits are found.
           pattern: "*.gbk"
           ontologies:
             - edam: "http://edamontology.org/format_1936"
@@ -129,3 +121,27 @@ authors:
   - "@jfy133"
 maintainers:
   - "@jfy133"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/gecco:0.11.0--b1a7053f9bbbf8ca
+      build_id: bd-b1a7053f9bbbf8ca_1
+      scan_id: sc-7a09892c2427d3be_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/gecco:0.11.0--99c9e8c3602bd4ac
+      build_id: bd-99c9e8c3602bd4ac_1
+      scan_id: sc-fc7c709791f05730_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/gecco:0.11.0--bcb6c63c8a251bb5
+      build_id: bd-bcb6c63c8a251bb5_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9d/9dc7bc2718303a38a7f2f81abd0d9e5a7984cee3298129da52875d03c8352487/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/gecco:0.11.0--e50c6c1b5e018515
+      build_id: bd-e50c6c1b5e018515_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/49/494c902915f88061d38dd6f457ade34f2c36d3b9826851dace973c7ea426dfe1/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/gecco/run/.conda-lock/linux_amd64-bd-b1a7053f9bbbf8ca_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/gecco/run/.conda-lock/linux_arm64-bd-99c9e8c3602bd4ac_1.txt

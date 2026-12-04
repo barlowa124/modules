@@ -44,8 +44,7 @@ input:
           - edam: "http://edamontology.org/format_1936" # GenBank
   - mode:
       type: string
-      description: Either clusters or gbk folder output, depending on what is
-        reformatted
+      description: Either clusters or gbk folder output, depending on what is reformatted
       enum:
         - "clusters"
         - "gbk"
@@ -136,3 +135,27 @@ authors:
   - "@vagkaratzas"
 maintainers:
   - "@vagkaratzas"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/gecco:0.11.0--b1a7053f9bbbf8ca
+      build_id: bd-b1a7053f9bbbf8ca_1
+      scan_id: sc-7a09892c2427d3be_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/gecco:0.11.0--99c9e8c3602bd4ac
+      build_id: bd-99c9e8c3602bd4ac_1
+      scan_id: sc-fc7c709791f05730_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/gecco:0.11.0--bcb6c63c8a251bb5
+      build_id: bd-bcb6c63c8a251bb5_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9d/9dc7bc2718303a38a7f2f81abd0d9e5a7984cee3298129da52875d03c8352487/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/gecco:0.11.0--e50c6c1b5e018515
+      build_id: bd-e50c6c1b5e018515_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/49/494c902915f88061d38dd6f457ade34f2c36d3b9826851dace973c7ea426dfe1/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/gecco/convert/.conda-lock/linux_amd64-bd-b1a7053f9bbbf8ca_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/gecco/convert/.conda-lock/linux_arm64-bd-99c9e8c3602bd4ac_1.txt

@@ -6,9 +6,9 @@ process GECCO_CONVERT {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/gecco:0.10.1--pyhdfd78af_0':
-        'quay.io/biocontainers/gecco:0.10.1--pyhdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9d/9dc7bc2718303a38a7f2f81abd0d9e5a7984cee3298129da52875d03c8352487/data'
+        : 'community.wave.seqera.io/library/gecco:0.11.0--b1a7053f9bbbf8ca'}"
 
     input:
     tuple val(meta), path(clusters), path(gbk)
