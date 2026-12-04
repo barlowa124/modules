@@ -7,9 +7,9 @@ process PLASMIDFINDER {
 
     // WARN: Version information not provided by tool on CLI. Please update version string below when bumping container versions.
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/plasmidfinder:2.1.6--py310hdfd78af_1':
-        'quay.io/biocontainers/plasmidfinder:2.1.6--py310hdfd78af_1' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bd/bd8d068a382ca7968d77723bf246a2a6ac1b183c5d2e7c6fce21814d0ccc2189/data'
+        : 'community.wave.seqera.io/library/plasmidfinder:3.0.3--8dc8e975c648bf30'}"
 
     input:
     tuple val(meta), path(fasta)

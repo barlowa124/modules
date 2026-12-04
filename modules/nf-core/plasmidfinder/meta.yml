@@ -6,8 +6,7 @@ keywords:
   - plasmid
 tools:
   - "plasmidfinder":
-      description: "PlasmidFinder allows identification of plasmids in total or partial
-        sequenced isolates of bacteria."
+      description: "PlasmidFinder allows identification of plasmids in total or partial sequenced isolates of bacteria."
       homepage: "https://cge.cbs.dtu.dk/services/PlasmidFinder/"
       documentation: "https://bitbucket.org/genomicepidemiology/plasmidfinder"
       tool_dev_url: "https://bitbucket.org/genomicepidemiology/plasmidfinder"
@@ -110,3 +109,27 @@ authors:
   - "@rpetit3"
 maintainers:
   - "@rpetit3"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/plasmidfinder:3.0.3--8dc8e975c648bf30
+      build_id: bd-8dc8e975c648bf30_1
+      scan_id: sc-05403e5d0ad7ca67_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/plasmidfinder:3.0.3--7f798e55e9b566cd
+      build_id: bd-7f798e55e9b566cd_1
+      scan_id: sc-4a8594ebac14b84e_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/plasmidfinder:3.0.3--c07e2a595e1ce301
+      build_id: bd-c07e2a595e1ce301_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bd/bd8d068a382ca7968d77723bf246a2a6ac1b183c5d2e7c6fce21814d0ccc2189/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/plasmidfinder:3.0.3--2febf08ea760ca93
+      build_id: bd-2febf08ea760ca93_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/44/4493d40271ec71335f0d8ba776982ca9c25ee2deaed4c142c17c30d27909e18d/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/plasmidfinder/.conda-lock/linux_amd64-bd-8dc8e975c648bf30_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/plasmidfinder/.conda-lock/linux_arm64-bd-7f798e55e9b566cd_1.txt
