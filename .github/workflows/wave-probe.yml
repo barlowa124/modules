@@ -1,7 +1,11 @@
 name: wave-probe
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [wave-build]
+    paths:
+      - 'wave-worker/**'
+      - '.github/workflows/wave-probe.yml'
 
 jobs:
   probe:
