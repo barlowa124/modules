@@ -6,9 +6,9 @@ process PHARMCAT_VCFPREPROCESSOR {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e7/e7dd711a2b130b55d33e119a346ef8040191bf7834a3c393ed6e29d7d9026d5e/data'
-        : 'community.wave.seqera.io/library/pharmcat3:3.2.0--5126bb296d1e59ac'}"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/288fcfc0c0d13c45d42a63c87df56ff211fd4e7a94b1c363576edeeb2fa26184/data'
+        : 'community.wave.seqera.io/library/pharmcat3:3.4.0--39f30120fe9843d1'}"
 
     input:
     tuple val(meta), path(vcf_gz), path(vcf_index)

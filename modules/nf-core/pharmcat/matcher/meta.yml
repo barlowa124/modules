@@ -95,3 +95,27 @@ authors:
   - "@ramsainanduri"
 maintainers:
   - "@ramsainanduri"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/pharmcat3:3.4.0--39f30120fe9843d1
+      build_id: bd-39f30120fe9843d1_1
+      scan_id: sc-6733efd50357c60d_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/pharmcat3:3.4.0--cacd36fe238b4c6d
+      build_id: bd-cacd36fe238b4c6d_19
+      scan_id: sc-d491cabe02b5b270_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pharmcat3:3.4.0--f603839191947350
+      build_id: bd-f603839191947350_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/288fcfc0c0d13c45d42a63c87df56ff211fd4e7a94b1c363576edeeb2fa26184/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/pharmcat3:3.4.0--8bdb9463373b51a1
+      build_id: bd-8bdb9463373b51a1_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7a/7a74c88bfdb4ad2f4de6b35a46454d5734a713137d16586fd7f325fd5379d894/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/pharmcat/matcher/.conda-lock/linux_amd64-bd-39f30120fe9843d1_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/pharmcat/matcher/.conda-lock/linux_arm64-bd-cacd36fe238b4c6d_19.txt
