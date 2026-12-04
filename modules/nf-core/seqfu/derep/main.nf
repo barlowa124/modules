@@ -6,8 +6,8 @@ process SEQFU_DEREP {
     label 'process_low'
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/seqfu:1.20.3--h1eb128b_2'
-        : 'quay.io/biocontainers/seqfu:1.20.3--h1eb128b_2'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/aa/aa22e31188101d337f262c68bc876d54c51a98fcb884eea2ec65fffe7ba02c2b/data'
+        : 'community.wave.seqera.io/library/seqfu:1.30.3--ce0c99fe3f67759d'}"
 
     input:
     tuple val(meta), path(fastas)

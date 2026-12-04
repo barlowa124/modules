@@ -1,8 +1,5 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "seqfu_derep"
-description: Dereplicate FASTX sequences, removing duplicate sequences and printing
-  the number of identical sequences in the sequence header. Can dereplicate already
-  dereplicated FASTA files, summing the numbers found in the headers.
+description: Dereplicate FASTX sequences, removing duplicate sequences and printing the number of identical sequences in the sequence header. Can dereplicate already dereplicated FASTA files, summing the numbers found in the headers.
 keywords:
   - dereplicate
   - fasta
@@ -70,3 +67,25 @@ authors:
   - "@telatin"
 maintainers:
   - "@telatin"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/seqfu:1.30.3--ce0c99fe3f67759d
+      build_id: bd-ce0c99fe3f67759d_1
+      scan_id: sc-d461f7b318b7bee6_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/seqfu:1.30.3--079de9182813b225
+      build_id: bd-079de9182813b225_1
+      scan_id: sc-6d66fe0cae02462c_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/seqfu:1.30.3--54d91f8cb4d5deb3
+      build_id: bd-54d91f8cb4d5deb3_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/aa/aa22e31188101d337f262c68bc876d54c51a98fcb884eea2ec65fffe7ba02c2b/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/seqfu:1.30.3--d7e7b7ae3ccf7063
+      build_id: bd-d7e7b7ae3ccf7063_9
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6e/6e72c18294968c4585ac54a5bbc12cad99f5516df76cfec2ef74cbda579a4816/data
+  conda:
+    linux/arm64:
+      lock_file: modules/nf-core/seqfu/derep/.conda-lock/linux_arm64-bd-079de9182813b225_1.txt
