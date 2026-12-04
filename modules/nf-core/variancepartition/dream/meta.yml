@@ -1,6 +1,5 @@
 name: "variancepartition_dream"
-description: Runs a differential expression analysis with dream() from
-  variancePartition R package
+description: Runs a differential expression analysis with dream() from variancePartition R package
 keywords:
   - rnaseq
   - dream
@@ -36,12 +35,10 @@ input:
           should be used to derive the target samples
     - formula:
         type: string
-        description: (Optional) R formula string used for modeling, e.g. '~
-          treatment + (1 | sample_number)'.
+        description: (Optional) R formula string used for modeling, e.g. '~ treatment + (1 | sample_number)'.
     - comparison:
         type: string
-        description: (Optional) Literal string passed to `limma::makeContrasts`,
-          e.g. 'treatmenthND6 - treatmentmCherry'.
+        description: (Optional) Literal string passed to `limma::makeContrasts`, e.g. 'treatmenthND6 - treatmentmCherry'.
   - - meta2:
         type: map
         description: |
@@ -87,8 +84,7 @@ output:
             groovy array with metadata information for the contrast generated
       - "*.normalised_counts.tsv":
           type: file
-          description: normalised TSV format expression matrix with genes by row and
-            samples by column
+          description: normalised TSV format expression matrix with genes by row and samples by column
           pattern: "*.normalised_counts.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475 # TSV
@@ -112,3 +108,27 @@ maintainers:
   - "@alanmmobbs03"
   - "@nschcolnicov"
   - "@atrigila"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/bioconductor-edger_bioconductor-variancepartition_r-optparse:ac327c620ca0b6a5
+      build_id: bd-ac327c620ca0b6a5_1
+      scan_id: sc-7ba93260d12b8265_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/bioconductor-edger_bioconductor-variancepartition_r-optparse:16b05ea06f4cf7e1
+      build_id: bd-16b05ea06f4cf7e1_1
+      scan_id: sc-42e9159b3ad0b895_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/bioconductor-edger_bioconductor-variancepartition_r-optparse:946bf7626a4fefd5
+      build_id: bd-946bf7626a4fefd5_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c3/c31aad432d9171e7423f8bc441707ac48d3153e7ade9c8f033b2ac140fa62425/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/bioconductor-edger_bioconductor-variancepartition_r-optparse:bdfaf026e926fd84
+      build_id: bd-bdfaf026e926fd84_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3a04b3916154cc74e09ba0d4be05ce6bfff911b71e3f41279584cd0d7d7d79a9/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/variancepartition/dream/.conda-lock/linux_amd64-bd-ac327c620ca0b6a5_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/variancepartition/dream/.conda-lock/linux_arm64-bd-16b05ea06f4cf7e1_1.txt
