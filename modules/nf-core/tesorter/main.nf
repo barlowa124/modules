@@ -6,9 +6,9 @@ process TESORTER {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/tesorter:1.4.7--pyhdfd78af_1':
-        'quay.io/biocontainers/tesorter:1.4.7--pyhdfd78af_1' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1f/1fb4e68ec19add768e42ba26d82d0eefed75821986e8f51a8d59d8413bb7651e/data'
+        : 'community.wave.seqera.io/library/tesorter_python:c00197309b7926d5'}"
 
     input:
     tuple val(meta), path(fasta)

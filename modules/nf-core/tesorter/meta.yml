@@ -147,3 +147,25 @@ authors:
   - "@GallVp"
 maintainers:
   - "@GallVp"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/tesorter_python:c00197309b7926d5
+      build_id: bd-c00197309b7926d5_1
+      scan_id: sc-422d122a474a8a37_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/tesorter_python:13e636177b99686b
+      build_id: bd-13e636177b99686b_1
+      scan_id: sc-36bbf48c4ecc8e14_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/tesorter_python:8b07fe10fd863062
+      build_id: bd-8b07fe10fd863062_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1f/1fb4e68ec19add768e42ba26d82d0eefed75821986e8f51a8d59d8413bb7651e/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/tesorter_python:06d44f1840e5694c
+      build_id: bd-06d44f1840e5694c_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/68/682b94a2af705ea0708b0215e92a4192ce51b23000ebd89ac3e4a9433edd30be/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/tesorter/.conda-lock/linux_amd64-bd-c00197309b7926d5_1.txt
