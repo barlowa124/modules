@@ -1,6 +1,5 @@
 name: metaphlan3_metaphlan3
-description: MetaPhlAn is a tool for profiling the composition of microbial
-  communities from metagenomic shotgun sequencing data.
+description: MetaPhlAn is a tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data.
 keywords:
   - metagenomics
   - classification
@@ -9,8 +8,7 @@ keywords:
   - fasta
 tools:
   - metaphlan3:
-      description: Identify clades (phyla to species) present in the metagenome
-        obtained from a microbiome sample and their relative abundance
+      description: Identify clades (phyla to species) present in the metagenome obtained from a microbiome sample and their relative abundance
       homepage: https://huttenhower.sph.harvard.edu/metaphlan/
       documentation: https://github.com/biobakery/MetaPhlAn
       doi: "10.7554/eLife.65088"
@@ -25,11 +23,7 @@ input:
           e.g. [ id:'test', single_end:false ]
     - input:
         type: file
-        description: Metaphlan 3.0 can classify the metagenome from a variety of
-          input data types, including FASTQ files (single-end and paired-end),
-          FASTA, bowtie2-produced SAM files (produced from alignments to the
-          MetaPHlAn marker database) and intermediate bowtie2 alignment files
-          (bowtie2out)
+        description: Metaphlan 3.0 can classify the metagenome from a variety of input data types, including FASTQ files (single-end and paired-end), FASTA, bowtie2-produced SAM files (produced from alignments to the MetaPHlAn marker database) and intermediate bowtie2 alignment files (bowtie2out)
         pattern: "*.{fastq.gz, fasta, fasta.gz, sam, bowtie2out.txt}"
         ontologies: []
   - db_metaphlan:
@@ -48,8 +42,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*_profile.txt":
           type: file
-          description: Tab-separated output file of the predicted taxon relative
-            abundances
+          description: Tab-separated output file of the predicted taxon relative abundances
           pattern: "*.{txt}"
           ontologies: []
   biom:
@@ -60,8 +53,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.biom":
           type: file
-          description: General-use format for representing biological sample by
-            observation contingency tables
+          description: General-use format for representing biological sample by observation contingency tables
           pattern: "*.{biom}"
           ontologies:
             - edam: http://edamontology.org/format_3746
@@ -101,3 +93,27 @@ authors:
   - "@MGordon09"
 maintainers:
   - "@MGordon09"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/metaphlan_python:4086fdf0ae007b1e
+      build_id: bd-4086fdf0ae007b1e_15
+      scan_id: sc-c5a7a694a22cf7eb_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/metaphlan_python:99ed980adaa0185f
+      build_id: bd-99ed980adaa0185f_15
+      scan_id: sc-b40e0e8b3d8702fa_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/metaphlan_python:e582a9ad94d4f79d
+      build_id: bd-e582a9ad94d4f79d_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/52/52f7c2bd96432e8055c6e5b12dce8d7cfa71961bb108a9b5b0346fe391dabb0e/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/metaphlan_python:eca537fc5befc867
+      build_id: bd-eca537fc5befc867_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f0/f0dcda767d286e4838217a3643a1f4d15efb74710bcb7c3a5a3de3b2f44fc1c2/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/metaphlan3/metaphlan3/.conda-lock/linux_amd64-bd-4086fdf0ae007b1e_15.txt
+    linux/arm64:
+      lock_file: modules/nf-core/metaphlan3/metaphlan3/.conda-lock/linux_arm64-bd-99ed980adaa0185f_15.txt

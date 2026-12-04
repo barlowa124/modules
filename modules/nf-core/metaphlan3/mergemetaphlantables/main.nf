@@ -5,9 +5,9 @@ process METAPHLAN3_MERGEMETAPHLANTABLES {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/metaphlan:3.0.12--pyhb7b1952_0' :
-        'quay.io/biocontainers/metaphlan:3.0.12--pyhb7b1952_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/52/52f7c2bd96432e8055c6e5b12dce8d7cfa71961bb108a9b5b0346fe391dabb0e/data'
+        : 'community.wave.seqera.io/library/metaphlan_python:4086fdf0ae007b1e'}"
 
     input:
     tuple val(meta), path(profiles)
