@@ -1,6 +1,5 @@
 name: "macs3_callpeak"
-description: Peak calling of enriched genomic regions of ChIP-seq and ATAC-seq
-  experiments
+description: Peak calling of enriched genomic regions of ChIP-seq and ATAC-seq experiments
 keywords:
   - alignment
   - atac-seq
@@ -89,8 +88,7 @@ output:
             e.g. `[ id:'sample1', single_end:false ]`
       - "*.bed":
           type: file
-          description: Optional BED file containing peak summits locations for
-            every peak
+          description: Optional BED file containing peak summits locations for every peak
           pattern: "*.bed"
           ontologies: []
   bdg:
@@ -101,8 +99,7 @@ output:
             e.g. `[ id:'sample1', single_end:false ]`
       - "*.bdg":
           type: file
-          description: Optional bedGraph files for input and treatment input
-            samples
+          description: Optional bedGraph files for input and treatment input samples
           pattern: "*.bdg"
           ontologies: []
 topics:
@@ -121,3 +118,27 @@ authors:
 maintainers:
   - "@JoseEspinosa"
   - "@Kevin-Brockers"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/macs3:3.1.0--cb02a2fb6a2d532f
+      build_id: bd-cb02a2fb6a2d532f_1
+      scan_id: sc-48db130e22a84256_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/macs3:3.1.0--8ec35529ebeaa8d6
+      build_id: bd-8ec35529ebeaa8d6_1
+      scan_id: sc-3210e9e1c3087263_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/macs3:3.1.0--8948fcf13ca54461
+      build_id: bd-8948fcf13ca54461_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e1/e1bba993f1a82ccbd0e7536b71a6be99a5b36de9242e45ba4e5d1f3a3912aaad/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/macs3:3.1.0--1c9eb48300183031
+      build_id: bd-1c9eb48300183031_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b9/b9242ebb5ec599c2483df6388d9c97a02765a4aaffe940579b78810f0f014f1b/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/macs3/callpeak/.conda-lock/linux_amd64-bd-cb02a2fb6a2d532f_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/macs3/callpeak/.conda-lock/linux_arm64-bd-8ec35529ebeaa8d6_1.txt

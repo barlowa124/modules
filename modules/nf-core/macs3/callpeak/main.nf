@@ -6,9 +6,9 @@ process MACS3_CALLPEAK {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2f/2fb492856efb63a7f824f0801b1386d08468cd4b7819ddc4c21e7f10e09b4fda/data':
-        'community.wave.seqera.io/library/macs3:3.0.4--e0346d811b8b428e' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e1/e1bba993f1a82ccbd0e7536b71a6be99a5b36de9242e45ba4e5d1f3a3912aaad/data'
+        : 'community.wave.seqera.io/library/macs3:3.1.0--cb02a2fb6a2d532f'}"
 
     input:
     tuple val(meta), path(ipbam), path(controlbam)
