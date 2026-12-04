@@ -85,3 +85,17 @@ authors:
   - "@rpetit3"
 maintainers:
   - "@rpetit3"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/seqsero2:1.3.2--4311ecf17829d1a5
+      build_id: bd-4311ecf17829d1a5_1
+      scan_id: sc-dba714a2763723a6_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/seqsero2:1.3.2--b0f5c3c854d0f1b5
+      build_id: bd-b0f5c3c854d0f1b5_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f3/f38a42a2d7993e434a0929cdc1bb4c70291ee220cd5b613995b7d19236d825ec/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/seqsero2/.conda-lock/linux_amd64-bd-4311ecf17829d1a5_1.txt

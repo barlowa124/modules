@@ -6,9 +6,9 @@ process SEQSERO2 {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/seqsero2:1.2.1--py_0' :
-        'quay.io/biocontainers/seqsero2:1.2.1--py_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f3/f38a42a2d7993e434a0929cdc1bb4c70291ee220cd5b613995b7d19236d825ec/data'
+        : 'community.wave.seqera.io/library/seqsero2:1.3.2--4311ecf17829d1a5'}"
 
     input:
     tuple val(meta), path(seqs)
