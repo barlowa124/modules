@@ -6,9 +6,9 @@ process BLAT {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8f/8f1c01ef5544da297e213b49ad010a6de4bb152c1bd34881a8b65cb825192ed5/data'
-        : 'community.wave.seqera.io/library/ucsc-blat:472--3b87dacc9a173a42' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4a/4ab15405992e0f67b74f5e925ff56f1e6855843669e4259add77dff1bf7683a9/data'
+        : 'community.wave.seqera.io/library/ucsc-blat:502--7c42650668cb8762'}"
 
     input:
     tuple val(meta) , path(query)
