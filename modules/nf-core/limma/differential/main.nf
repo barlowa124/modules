@@ -6,9 +6,9 @@ process LIMMA_DIFFERENTIAL {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/af/afd9579a0ff62890ff451d82b360d85e82a0d61a3da40736ee0eee4e45926269/data' :
-        'community.wave.seqera.io/library/bioconductor-edger_bioconductor-limma:176c202c82450990' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3a9289a08f8b5f69ba3f46f6e7c30317779ad4ab2677c73d510882158ff5c174/data'
+        : 'community.wave.seqera.io/library/bioconductor-edger_bioconductor-limma:5396549107c30692'}"
 
     input:
     tuple val(meta), val(contrast_variable), val(reference), val(target), val(formula), val(comparison)
