@@ -88,24 +88,24 @@ maintainers:
 containers:
   docker:
     linux/amd64:
-      name: community.wave.seqera.io/library/huggingface_hub:1.18.0--d5830d12561fd965
-      build_id: bd-d5830d12561fd965_1
-      scan_id: sc-11208a9756f8dea8_1
+      name: community.wave.seqera.io/library/huggingface_hub:2.5.0--b0dc981577f48603
+      build_id: bd-b0dc981577f48603_1
+      scan_id: sc-e6bb36a468e98450_1
     linux/arm64:
-      name: community.wave.seqera.io/library/huggingface_hub:1.18.0--5f10f5c90bd896e0
-      build_id: bd-5f10f5c90bd896e0_1
-      scan_id: sc-3fd62e75cc737a5f_1
+      name: community.wave.seqera.io/library/huggingface_hub:2.5.0--66a7125b57a56671
+      build_id: bd-66a7125b57a56671_20
+      scan_id: sc-a904a1afcdf2d467_1
   singularity:
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/huggingface_hub:1.18.0--dda4191df86a01ba
-      build_id: bd-dda4191df86a01ba_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ed/ede89b6c560efe66ea1fc29f93947d4f9fe9f529de23929fb5cc55394c53bf5c/data
+      name: oras://community.wave.seqera.io/library/huggingface_hub:2.5.0--938b1b6faf32581b
+      build_id: bd-938b1b6faf32581b_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a9/a9c940612c70ed70dfcb165af4d8aca07c61ca5b54988d8b97fee6a623a01ed7/data
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/huggingface_hub:1.18.0--39ff147b2093f045
-      build_id: bd-39ff147b2093f045_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2a/2acc547c3aa5f09cf77fb20111e684c404972387d57bd34f67f9147a29b52152/data
+      name: oras://community.wave.seqera.io/library/huggingface_hub:2.5.0--c5c23b702c0a73c8
+      build_id: bd-c5c23b702c0a73c8_20
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/99/99366634b75e71b0b38c2b957dcd3b837d62991f52f2ee1807d463b278aadc79/data
   conda:
     linux/amd64:
-      lock_file: modules/nf-core/huggingface/download/.conda-lock/linux_amd64-bd-d5830d12561fd965_1.txt
+      lock_file: modules/nf-core/huggingface/download/.conda-lock/linux_amd64-bd-b0dc981577f48603_1.txt
     linux/arm64:
-      lock_file: modules/nf-core/huggingface/download/.conda-lock/linux_arm64-bd-5f10f5c90bd896e0_1.txt
+      lock_file: modules/nf-core/huggingface/download/.conda-lock/linux_arm64-bd-66a7125b57a56671_20.txt
