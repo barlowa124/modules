@@ -195,14 +195,24 @@ maintainers:
 containers:
   docker:
     linux/amd64:
-      name: community.wave.seqera.io/library/r-quilt_r-base:32b4dc10c1885bdf
-      build_id: bd-32b4dc10c1885bdf_1
-      scan_id: sc-dbb547dbf2a50141_1
+      name: community.wave.seqera.io/library/r-quilt_r-base:67aadad9f980e73e
+      build_id: bd-67aadad9f980e73e_1
+      scan_id: sc-59554cc11c4e887f_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/r-quilt_r-base:509d17da17f09620
+      build_id: bd-509d17da17f09620_1
+      scan_id: sc-2cdfdc6cdeb71d6d_1
   singularity:
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/r-quilt_r-base:77aef0c99c29e09f
-      build_id: bd-77aef0c99c29e09f_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a0/a0931a6ab39f3182c2db473fb183cf5b69a9582fe96ec42550ead425a73746c0/data
+      name: oras://community.wave.seqera.io/library/r-quilt_r-base:9b5f23937a99181a
+      build_id: bd-9b5f23937a99181a_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b7/b779933db3486e2f17a6386ac2cd4d5e43b56985c0cd3164593db596b2e03520/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/r-quilt_r-base:9f4a9087e1e73e07
+      build_id: bd-9f4a9087e1e73e07_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/40/40462b8fdd0e6ba71dee081dd23b806d1dc64f287e769619b1b162b08cc3fd3d/data
   conda:
     linux/amd64:
-      lock_file: modules/nf-core/quilt/quilt/.conda-lock/linux_amd64-bd-32b4dc10c1885bdf_1.txt
+      lock_file: modules/nf-core/quilt/quilt/.conda-lock/linux_amd64-bd-67aadad9f980e73e_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/quilt/quilt/.conda-lock/linux_arm64-bd-509d17da17f09620_1.txt
