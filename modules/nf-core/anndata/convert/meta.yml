@@ -67,3 +67,27 @@ authors:
   - "@nictru"
 maintainers:
   - "@fmalmeida"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_bioconductor-singlecellexperiment_r-seurat:6286b5de9909dc4f
+      build_id: bd-6286b5de9909dc4f_15
+      scan_id: sc-1b80f20a57e9609e_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_bioconductor-singlecellexperiment_r-seurat:170c3d68120d94ca
+      build_id: bd-170c3d68120d94ca_15
+      scan_id: sc-6869d184b773e200_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_bioconductor-singlecellexperiment_r-seurat:d1af62fa913ca228
+      build_id: bd-d1af62fa913ca228_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cb/cb6b2f48c897d2739d3cdadfdf337d1a1361749b066ae8cd8c9e1e4432b19324/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_bioconductor-singlecellexperiment_r-seurat:b3930f7cd6995a13
+      build_id: bd-b3930f7cd6995a13_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/80/80803960a293fe4d4c0dffe85289d0b753c93b740dbbc9523df3c7ca36a1aec7/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/anndata/convert/.conda-lock/linux_amd64-bd-6286b5de9909dc4f_15.txt
+    linux/arm64:
+      lock_file: modules/nf-core/anndata/convert/.conda-lock/linux_arm64-bd-170c3d68120d94ca_15.txt
