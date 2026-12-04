@@ -6,8 +6,7 @@ keywords:
   - Mykrobe
 tools:
   - "genotyphi":
-      description: "Assign genotypes to Salmonella Typhi genomes based on VCF files
-        (mapped to Typhi CT18 reference genome)"
+      description: "Assign genotypes to Salmonella Typhi genomes based on VCF files (mapped to Typhi CT18 reference genome)"
       homepage: "https://github.com/katholt/genotyphi"
       documentation: "https://github.com/katholt/genotyphi"
       tool_dev_url: "https://github.com/katholt/genotyphi"
@@ -64,3 +63,17 @@ authors:
   - "@rpetit3"
 maintainers:
   - "@rpetit3"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/genotyphi:2.0--b756b7b30f1727dd
+      build_id: bd-b756b7b30f1727dd_15
+      scan_id: sc-00ff30ce4aa88fd6_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/genotyphi:2.0--d6c033776d55ca3d
+      build_id: bd-d6c033776d55ca3d_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3c/3cc446848ee5bfbe9038e9fa5120adcca07bb078be03e70af12565cd50ab8b68/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/genotyphi/parse/.conda-lock/linux_amd64-bd-b756b7b30f1727dd_15.txt

@@ -6,9 +6,9 @@ process GENOTYPHI_PARSE {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/genotyphi:1.9.1--hdfd78af_1':
-        'quay.io/biocontainers/genotyphi:1.9.1--hdfd78af_1' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3c/3cc446848ee5bfbe9038e9fa5120adcca07bb078be03e70af12565cd50ab8b68/data'
+        : 'community.wave.seqera.io/library/genotyphi:2.0--b756b7b30f1727dd'}"
 
     input:
     tuple val(meta), path(json)
