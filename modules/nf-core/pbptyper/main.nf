@@ -6,9 +6,9 @@ process PBPTYPER {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/pbptyper:1.0.2--hdfd78af_0':
-        'quay.io/biocontainers/pbptyper:1.0.2--hdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/85/854a19e36c3678508878cbd77e300bcf5eb5a57d4d32a511bcc57f95e63a786e/data'
+        : 'community.wave.seqera.io/library/pbptyper:2.0.0--1e82d05c04019c96'}"
 
     input:
     tuple val(meta), path(fasta)

@@ -82,3 +82,27 @@ authors:
   - "@rpetit3"
 maintainers:
   - "@rpetit3"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/pbptyper:2.0.0--1e82d05c04019c96
+      build_id: bd-1e82d05c04019c96_1
+      scan_id: sc-80461009b39e81e7_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/pbptyper:2.0.0--b7ea9c689fa64de6
+      build_id: bd-b7ea9c689fa64de6_1
+      scan_id: sc-90a29fc0e20b36dc_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pbptyper:2.0.0--a6ba74653ffdaa5c
+      build_id: bd-a6ba74653ffdaa5c_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/85/854a19e36c3678508878cbd77e300bcf5eb5a57d4d32a511bcc57f95e63a786e/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/pbptyper:2.0.0--ff1231a317fd5336
+      build_id: bd-ff1231a317fd5336_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3b/3b64cee4c0ef68af1de4dea87c2bb1aaaa53da8940a7c07fa6ac78961c0926b6/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/pbptyper/.conda-lock/linux_amd64-bd-1e82d05c04019c96_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/pbptyper/.conda-lock/linux_arm64-bd-b7ea9c689fa64de6_1.txt
