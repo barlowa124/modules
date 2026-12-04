@@ -6,9 +6,9 @@ process GGET_GGET {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7c/7ca1a63d986bc5b68d0543ce326a703265d4a3645be7e05f9af94f2992aa8352/data':
-        'community.wave.seqera.io/library/gget:0.29.1--3b5a50589bc0feb3' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7e/7e1c0c1eea14077504b586a17e82a0ebd89a8bc2b545a398b183c10823775554/data'
+        : 'community.wave.seqera.io/library/gget:0.30.6--771d79243ae470de'}"
 
     input:
     tuple val(meta), path(files)

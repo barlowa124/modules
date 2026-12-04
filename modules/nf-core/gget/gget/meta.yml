@@ -1,8 +1,5 @@
 name: "gget_gget"
-description: gget is a free, open-source command-line tool and Python package that
-  enables efficient querying of genomic databases. gget consists of a collection of
-  separate but interoperable modules, each designed to facilitate one type of database
-  querying in a single line of code.
+description: gget is a free, open-source command-line tool and Python package that enables efficient querying of genomic databases. gget consists of a collection of separate but interoperable modules, each designed to facilitate one type of database querying in a single line of code.
 keywords:
   - gget
   - reference
@@ -78,3 +75,27 @@ authors:
   - "@adamrtalbot"
 maintainers:
   - "@adamrtalbot"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/gget:0.30.6--771d79243ae470de
+      build_id: bd-771d79243ae470de_21
+      scan_id: sc-0862728b001ca790_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/gget:0.30.6--60420ae53f2c9383
+      build_id: bd-60420ae53f2c9383_21
+      scan_id: sc-20aeccedfd4893aa_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/gget:0.30.6--5010a644bd074b36
+      build_id: bd-5010a644bd074b36_21
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7e/7e1c0c1eea14077504b586a17e82a0ebd89a8bc2b545a398b183c10823775554/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/gget:0.30.6--4da9744e5f9b1be9
+      build_id: bd-4da9744e5f9b1be9_21
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4f/4fc0f312781180a4e656dfd58bd710a0ef304f40894c0767b81dc3c921d1a323/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/gget/gget/.conda-lock/linux_amd64-bd-771d79243ae470de_21.txt
+    linux/arm64:
+      lock_file: modules/nf-core/gget/gget/.conda-lock/linux_arm64-bd-60420ae53f2c9383_21.txt
