@@ -22,8 +22,7 @@ input:
           e.g. [ id:'test' ]
     - ccs:
         type: file
-        description: A BAM or fasta or fasta.gz or fastq or fastq.gz file of subreads
-          or ccs
+        description: A BAM or fasta or fasta.gz or fastq or fastq.gz file of subreads or ccs
         pattern: "*.{bam,fasta,fasta.gz,fastq,fastq.gz}"
         ontologies:
           - edam: http://edamontology.org/format_1930 # FASTQ
@@ -63,8 +62,7 @@ output:
             e.g. [ id:'test' ]
       - "*.summary":
           type: file
-          description: This file shows how many ZMWs have been filtered, how ZMWs many
-            are same/different, and how many reads have been filtered.
+          description: This file shows how many ZMWs have been filtered, how ZMWs many are same/different, and how many reads have been filtered.
           pattern: "*.summary"
           ontologies: []
   versions_lima:
@@ -154,8 +152,7 @@ output:
             e.g. [ id:'test' ]
       - "*.xml":
           type: file
-          description: An XML file representing a set of a particular sequence data
-            type such as subreads, references or aligned subreads.
+          description: An XML file representing a set of a particular sequence data type such as subreads, references or aligned subreads.
           pattern: "*.xml"
           ontologies:
             - edam: http://edamontology.org/format_2332 # XML
@@ -190,8 +187,7 @@ output:
             e.g. [ id:'test' ]
       - "*.guess":
           type: file
-          description: A second tabulated file of describing pairs of primers (no doc
-            available)
+          description: A second tabulated file of describing pairs of primers (no doc available)
           pattern: "*.guess"
           ontologies: []
 topics:
@@ -209,3 +205,17 @@ authors:
   - "@sguizard"
 maintainers:
   - "@sguizard"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/lima:26.2.1--91e2609dde2dd9c6
+      build_id: bd-91e2609dde2dd9c6_1
+      scan_id: sc-3958d484f2d931d9_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/lima:26.2.1--cbf57588cd950e6d
+      build_id: bd-cbf57588cd950e6d_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f2/f2932044bcd2bf8cfc62f2400c7aa2daba76835e0f825fa58c523634d71df51b/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/lima/.conda-lock/linux_amd64-bd-91e2609dde2dd9c6_1.txt

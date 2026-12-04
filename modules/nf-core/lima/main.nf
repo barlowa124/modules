@@ -6,9 +6,9 @@ process LIMA {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/lima:2.12.0--h9ee0642_1' :
-        'quay.io/biocontainers/lima:2.12.0--h9ee0642_1' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f2/f2932044bcd2bf8cfc62f2400c7aa2daba76835e0f825fa58c523634d71df51b/data'
+        : 'community.wave.seqera.io/library/lima:26.2.1--91e2609dde2dd9c6'}"
 
     input:
     tuple val(meta), path(ccs)
