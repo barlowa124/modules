@@ -3,9 +3,9 @@ process HGTSITE_CALL {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/hgt-site:0.4.0--pyhdfd78af_0' :
-        'quay.io/biocontainers/hgt-site:0.4.0--pyhdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c0/c0ed297e5ac9f3a9cfba199225c50643b4d9e620c7659dd4f728ae26ae409ab2/data'
+        : 'community.wave.seqera.io/library/hgt-site:0.6.0--f084d27bad449eb7'}"
 
     input:
     tuple val(meta), path(alignment), path(index)
