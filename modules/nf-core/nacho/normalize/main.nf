@@ -6,9 +6,9 @@ process NACHO_NORMALIZE {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-?         'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/43/43e3f488da4c74d940f7f920a0be6c8d238e586ee14e7e08c24d6a8b4f682a1c/data'
-:         'community.wave.seqera.io/library/r-base_r-dplyr_r-fs_r-ggplot2_pruned:2bcf3b351adffd77' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3a3f3704d489bf1946ffc123135f52dc2dee23878f98741e82842a21f89c0539/data'
+        : 'community.wave.seqera.io/library/r-base_r-dplyr_r-fs_r-ggplot2_pruned:5992b6fd198a35a7'}"
 
     input:
     tuple val(meta) , path(rcc_files, stageAs: "input/*")

@@ -108,14 +108,14 @@ maintainers:
 containers:
   docker:
     linux/amd64:
-      name: community.wave.seqera.io/library/r-base_r-dplyr_r-fs_r-ggplot2_pruned:2bcf3b351adffd77
-      build_id: bd-2bcf3b351adffd77_1
-      scan_id: sc-c47a97ca9aec93b4_1
+      name: community.wave.seqera.io/library/r-base_r-dplyr_r-fs_r-ggplot2_pruned:5992b6fd198a35a7
+      build_id: bd-5992b6fd198a35a7_21
+      scan_id: sc-554a2d48592c6e9f_1
   singularity:
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/r-base_r-dplyr_r-fs_r-ggplot2_pruned:390d625a6878bfac
-      build_id: bd-390d625a6878bfac_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/43/43e3f488da4c74d940f7f920a0be6c8d238e586ee14e7e08c24d6a8b4f682a1c/data
+      name: oras://community.wave.seqera.io/library/r-base_r-dplyr_r-fs_r-ggplot2_pruned:d5570b36332f23e1
+      build_id: bd-d5570b36332f23e1_21
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3a3f3704d489bf1946ffc123135f52dc2dee23878f98741e82842a21f89c0539/data
   conda:
     linux/amd64:
-      lock_file: modules/nf-core/nacho/qc/.conda-lock/linux_amd64-bd-2bcf3b351adffd77_1.txt
+      lock_file: modules/nf-core/nacho/qc/.conda-lock/linux_amd64-bd-5992b6fd198a35a7_21.txt
