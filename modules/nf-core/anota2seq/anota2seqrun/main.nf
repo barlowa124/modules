@@ -6,9 +6,9 @@ process ANOTA2SEQ_ANOTA2SEQRUN {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'docker://quay.io/biocontainers/bioconductor-anota2seq:1.32.0--r45hdfd78af_0' :
-        'quay.io/biocontainers/bioconductor-anota2seq:1.32.0--r45hdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7f/7f881c1344e0d144e41dec9db17d1f22ec166ea1cacd4f8d79bcb3c31f34ccaa/data'
+        : 'community.wave.seqera.io/library/bioconductor-anota2seq_r-base:ce531d77774f9e1a'}"
 
     input:
     tuple val(meta), val(sample_treatment_col), val(reference), val(target)

@@ -1,6 +1,5 @@
 name: "anota2seq_anota2seqrun"
-description: Generally applicable transcriptome-wide analysis of translational
-  efficiency using anota2seq
+description: Generally applicable transcriptome-wide analysis of translational efficiency using anota2seq
 keywords:
   - riboseq
   - rnaseq
@@ -8,8 +7,7 @@ keywords:
   - differential
 tools:
   - "anota2seq":
-      description: "Generally applicable transcriptome-wide analysis of translational
-        efficiency using anota2seq"
+      description: "Generally applicable transcriptome-wide analysis of translational efficiency using anota2seq"
       homepage: "https://bioconductor.org/packages/release/bioc/html/anota2seq.html"
       documentation: "https://bioconductor.org/packages/release/bioc/vignettes/anota2seq/inst/doc/anota2seq.pdf"
       doi: "10.18129/B9.bioc.anota2seq"
@@ -65,11 +63,7 @@ output:
             blocking:'patient' ]
       - "*.translated_mRNA.anota2seq.results.tsv":
           type: file
-          description: anota2seq results for the 'translated mRNA' analysis,
-            describing differences in RNA levels across conditions for Ribo-seq
-            samples. See
-            https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for
-            description of output columns.
+          description: anota2seq results for the 'translated mRNA' analysis, describing differences in RNA levels across conditions for Ribo-seq samples. See https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for description of output columns.
           pattern: ".translated_mRNA.anota2seq.results.tsv"
           ontologies:
             - edam: "http://edamontology.org/format_3475" # TSV
@@ -81,11 +75,7 @@ output:
             blocking:'patient' ]
       - "*.total_mRNA.anota2seq.results.tsv":
           type: file
-          description: anota2seq results for the 'translated mRNA' analysis,
-            describing differences in RNA levels across conditions for RNA-seq
-            samples. See
-            https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for
-            description of output columns.
+          description: anota2seq results for the 'translated mRNA' analysis, describing differences in RNA levels across conditions for RNA-seq samples. See https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for description of output columns.
           pattern: ".total_mRNA.anota2seq.results.tsv"
           ontologies:
             - edam: "http://edamontology.org/format_3475" # TSV
@@ -97,11 +87,7 @@ output:
             blocking:'patient' ]
       - "*.translation.anota2seq.results.tsv":
           type: file
-          description: anota2seq results for the 'translated mRNA' analysis,
-            describing differences in translation across conditions, being
-            differences in translated RNA levels not explained by total RNA
-            levels. See https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html
-            for description of output columns.
+          description: anota2seq results for the 'translated mRNA' analysis, describing differences in translation across conditions, being differences in translated RNA levels not explained by total RNA levels. See https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for description of output columns.
           pattern: ".translation.anota2seq.results.tsv"
           ontologies:
             - edam: "http://edamontology.org/format_3475" # TSV
@@ -113,12 +99,7 @@ output:
             blocking:'patient' ]
       - "*.buffering.anota2seq.results.tsv":
           type: file
-          description: anota2seq results for the 'translated mRNA' analysis,
-            describing buffering across conditions, being stable levels of
-            translated RNA (from riboseq samples) across conditions, despite
-            changes in total mRNA.  See
-            https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for
-            description of output columns.
+          description: anota2seq results for the 'translated mRNA' analysis, describing buffering across conditions, being stable levels of translated RNA (from riboseq samples) across conditions, despite changes in total mRNA.  See https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for description of output columns.
           pattern: ".buffering.anota2seq.results.tsv"
           ontologies:
             - edam: "http://edamontology.org/format_3475" # TSV
@@ -130,11 +111,7 @@ output:
             blocking:'patient' ]
       - "*.mRNA_abundance.anota2seq.results.tsv":
           type: file
-          description: anota2seq results for the 'mRNA abunance' analysis,
-            describing changes across conditions consistent between total mRNA and
-            translated RNA (RNA-seq and Riboseq samples).  See
-            https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for
-            description of output columns.
+          description: anota2seq results for the 'mRNA abunance' analysis, describing changes across conditions consistent between total mRNA and translated RNA (RNA-seq and Riboseq samples).  See https://rdrr.io/bioc/anota2seq/man/anota2seqGetOutput.html for description of output columns.
           pattern: ".mRNA_abundance.anota2seq.results.tsv"
           ontologies:
             - edam: "http://edamontology.org/format_3475" # TSV
@@ -292,3 +269,27 @@ authors:
   - "@pinin4fjords"
 maintainers:
   - "@pinin4fjords"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/bioconductor-anota2seq_r-base:ce531d77774f9e1a
+      build_id: bd-ce531d77774f9e1a_1
+      scan_id: sc-0945c579ea7633f9_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/bioconductor-anota2seq_r-base:f2bfea72d9d16f05
+      build_id: bd-f2bfea72d9d16f05_1
+      scan_id: sc-21322daf64b2c378_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/bioconductor-anota2seq_r-base:62a34c383165f08a
+      build_id: bd-62a34c383165f08a_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7f/7f881c1344e0d144e41dec9db17d1f22ec166ea1cacd4f8d79bcb3c31f34ccaa/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/bioconductor-anota2seq_r-base:a6d19313a642d875
+      build_id: bd-a6d19313a642d875_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/90/90a5ef59e56adf40bd0e4cd303a2da5cd01def21ff045e6ed1b48c40ff7a8c25/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/anota2seq/anota2seqrun/.conda-lock/linux_amd64-bd-ce531d77774f9e1a_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/anota2seq/anota2seqrun/.conda-lock/linux_arm64-bd-f2bfea72d9d16f05_1.txt
