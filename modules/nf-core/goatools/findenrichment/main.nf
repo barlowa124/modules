@@ -6,9 +6,9 @@ process GOATOOLS_FINDENRICHMENT {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2d/2d9b75ea2491891521edf480d33b172f2c9ba68b2abae6e0b146ecf0f1d4d3bf/data':
-        'community.wave.seqera.io/library/goatools_statsmodels:a6da305ad60b694a' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e7/e73cd8479d6bbb3f2d0b73f1e9b4c106dd04cba5cc9b9f9577f89c9d49257484/data'
+        : 'community.wave.seqera.io/library/goatools_statsmodels:279e9dcf7324f2cf'}"
 
     input:
     tuple val(meta), path(study_list), path(population_list), path(annotation)

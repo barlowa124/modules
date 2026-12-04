@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "goatools_findenrichment"
 description: Find enriched GO terms in a list of genes
 keywords:
@@ -38,8 +37,9 @@ input:
     - annotation:
         type: file
         description: Gene-to-GO association file used by GOATOOLS
-        pattern: "*"
-        # no meaningful ontology found for this entry
+        pattern:
+          "*"
+          # no meaningful ontology found for this entry
   - obo:
       type: file
       description: Gene Ontology OBO file
@@ -92,3 +92,27 @@ authors:
   - "@itrujnara"
 maintainers:
   - "@itrujnara"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/goatools_statsmodels:279e9dcf7324f2cf
+      build_id: bd-279e9dcf7324f2cf_1
+      scan_id: sc-057f6528743fbcfe_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/goatools_statsmodels:3556f8e0c906f1b0
+      build_id: bd-3556f8e0c906f1b0_1
+      scan_id: sc-64dfc441ccd6fbee_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/goatools_statsmodels:c8b07628c1f4ea26
+      build_id: bd-c8b07628c1f4ea26_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e7/e73cd8479d6bbb3f2d0b73f1e9b4c106dd04cba5cc9b9f9577f89c9d49257484/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/goatools_statsmodels:94f4a7351370293f
+      build_id: bd-94f4a7351370293f_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d2/d2d35ba05f076fde7414ff0636eb8a7771b80b325aa5920088182a5a4217c25e/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/goatools/findenrichment/.conda-lock/linux_amd64-bd-279e9dcf7324f2cf_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/goatools/findenrichment/.conda-lock/linux_arm64-bd-3556f8e0c906f1b0_1.txt
