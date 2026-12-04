@@ -6,9 +6,9 @@ process VARIANTEXTRACTOR {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/variant-extractor:5.1.0--pyh106432d_0':
-        'quay.io/biocontainers/variant-extractor:5.1.0--pyh106432d_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6c/6c9ce7fd7b309a0f898582878e6c31b8e5cf420451eb98136c7c369998d9e425/data'
+        : 'community.wave.seqera.io/library/variant-extractor:5.2.0--46214c441b9283d8'}"
 
     input:
     tuple val(meta), path(vcf)
