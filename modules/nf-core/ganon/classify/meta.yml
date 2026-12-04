@@ -10,8 +10,7 @@ keywords:
   - classify
 tools:
   - "ganon":
-      description: "ganon classifies short DNA sequences against large sets of genomic
-        reference sequences efficiently"
+      description: "ganon classifies short DNA sequences against large sets of genomic reference sequences efficiently"
       homepage: "https://github.com/pirovc/ganon"
       documentation: "https://github.com/pirovc/ganon"
       tool_dev_url: "https://github.com/pirovc/ganon"
@@ -67,8 +66,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.one":
           type: file
-          description: Information about a single (best) match of a given read
-            after EM or LCA algorithms
+          description: Information about a single (best) match of a given read after EM or LCA algorithms
           pattern: "*.one"
           ontologies: []
   all:
@@ -129,3 +127,27 @@ authors:
   - "@jfy133"
 maintainers:
   - "@jfy133"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/ganon:2.6.0--46cd4a85591e18a0
+      build_id: bd-46cd4a85591e18a0_21
+      scan_id: sc-16072f4e57a252c3_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/ganon:2.6.0--692ed8a612b207c2
+      build_id: bd-692ed8a612b207c2_21
+      scan_id: sc-63953075f91bf21f_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/ganon:2.6.0--b40b37ce3a7430d5
+      build_id: bd-b40b37ce3a7430d5_21
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/38/38e2a18d22473b6067aa5d2852fc8414633fc570e2e7a6bacb1e49aab0433cbd/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/ganon:2.6.0--97165ac7b5a37817
+      build_id: bd-97165ac7b5a37817_21
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/75/7527cf7a2a06fecbd7c92eccf3a70cbfa7145deed6164a8d239c896d97736f8c/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/ganon/classify/.conda-lock/linux_amd64-bd-46cd4a85591e18a0_21.txt
+    linux/arm64:
+      lock_file: modules/nf-core/ganon/classify/.conda-lock/linux_arm64-bd-692ed8a612b207c2_21.txt

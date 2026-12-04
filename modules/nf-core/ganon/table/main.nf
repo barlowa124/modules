@@ -6,8 +6,8 @@ process GANON_TABLE {
     label 'process_single'
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/ganon:2.1.0--py310hab1bfa5_1'
-        : 'quay.io/biocontainers/ganon:2.1.0--py310hab1bfa5_1'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/38/38e2a18d22473b6067aa5d2852fc8414633fc570e2e7a6bacb1e49aab0433cbd/data'
+        : 'community.wave.seqera.io/library/ganon:2.6.0--46cd4a85591e18a0'}"
 
     input:
     tuple val(meta), path(tre)
