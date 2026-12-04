@@ -1,6 +1,5 @@
 name: "propr_logratio"
-description: Transform the data matrix using centered logratio transformation
-  (CLR) or additive logratio transformation (ALR)
+description: Transform the data matrix using centered logratio transformation (CLR) or additive logratio transformation (ALR)
 keywords:
   - alr
   - clr
@@ -45,8 +44,7 @@ output:
             [id: 'test', ...]
       - "*.logratio.tsv":
           type: file
-          description: ALR/CLR transformed data matrix. With rows = variables or
-            genes, columns = samples or cells.
+          description: ALR/CLR transformed data matrix. With rows = variables or genes, columns = samples or cells.
           pattern: "*.logratio.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475 # TSV
@@ -80,3 +78,27 @@ authors:
 maintainers:
   - "@suzannejin"
   - "@oprana22"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/r-base_r-propr_r-rcpp:51b2d69bcc8cdb61
+      build_id: bd-51b2d69bcc8cdb61_1
+      scan_id: sc-d30950703876747c_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/r-base_r-propr_r-rcpp:22e5befea01323b9
+      build_id: bd-22e5befea01323b9_1
+      scan_id: sc-3e311e1887d035c5_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/r-base_r-propr_r-rcpp:f81530a72c107a00
+      build_id: bd-f81530a72c107a00_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c5/c50489f9bc0f1b62a2d0a40757720d8b6a23135b27d9672b5c83cef251f8d847/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/r-base_r-propr_r-rcpp:1accfa2c70166bc4
+      build_id: bd-1accfa2c70166bc4_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6a/6a46c4bda7c36914c135c483bbe6c7e7d0b8a72ceb1a31b9d18f76ededb47caf/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/propr/logratio/.conda-lock/linux_amd64-bd-51b2d69bcc8cdb61_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/propr/logratio/.conda-lock/linux_arm64-bd-22e5befea01323b9_1.txt

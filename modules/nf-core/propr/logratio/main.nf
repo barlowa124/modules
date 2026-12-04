@@ -6,9 +6,9 @@ process PROPR_LOGRATIO {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/r-propr:4.2.6':
-        'quay.io/biocontainers/r-propr:4.2.6' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c5/c50489f9bc0f1b62a2d0a40757720d8b6a23135b27d9672b5c83cef251f8d847/data'
+        : 'community.wave.seqera.io/library/r-base_r-propr_r-rcpp:51b2d69bcc8cdb61'}"
 
     input:
     tuple val(meta), path(count)
