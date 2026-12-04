@@ -6,9 +6,9 @@ process DELLY_CALL {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/delly:1.7.3--hd6466ae_0' :
-        'quay.io/biocontainers/delly:1.7.3--hd6466ae_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/00/000d8cbfafd78eec5ad6326cb4a8f837b09a4e5943d3d95a713994c893aaa45b/data'
+        : 'community.wave.seqera.io/library/delly:2.8.2--3020153ac05cca41'}"
 
     input:
     tuple val(meta), path(input), path(input_index), path(vcf), path(vcf_index), path(exclude_bed)
