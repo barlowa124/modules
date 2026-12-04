@@ -1,15 +1,12 @@
 name: cellbender_removebackground
-description: Module to use CellBender to estimate ambient RNA from single-cell
-  RNA-seq data
+description: Module to use CellBender to estimate ambient RNA from single-cell RNA-seq data
 keywords:
   - single-cell
   - scRNA-seq
   - ambient RNA removal
 tools:
   - cellbender:
-      description: CellBender is a software package for eliminating technical
-        artifacts from high-throughput single-cell RNA sequencing (scRNA-seq)
-        data.
+      description: CellBender is a software package for eliminating technical artifacts from high-throughput single-cell RNA sequencing (scRNA-seq) data.
       documentation: https://cellbender.readthedocs.io/en/latest/
       tool_dev_url: https://github.com/broadinstitute/CellBender
       licence:
@@ -33,8 +30,7 @@ output:
           description: Groovy Map containing sample information
       - ${prefix}.h5:
           type: file
-          description: Full count matrix as an h5 file, with background RNA
-            removed. This file contains all the original droplet barcodes.
+          description: Full count matrix as an h5 file, with background RNA removed. This file contains all the original droplet barcodes.
           pattern: "*.h5"
           ontologies: []
   filtered_h5:
@@ -98,8 +94,7 @@ output:
           description: Groovy Map containing sample information
       - ${prefix}.pdf:
           type: file
-          description: PDF file that provides a standard graphical summary of the
-            inference procedure.
+          description: PDF file that provides a standard graphical summary of the inference procedure.
           pattern: "*.pdf"
           ontologies: []
   log:
@@ -117,8 +112,7 @@ output:
           description: Groovy Map containing sample information
       - ckpt.tar.gz:
           type: file
-          description: Checkpoint file which contains the trained model and the
-            full posterior.
+          description: Checkpoint file which contains the trained model and the full posterior.
           pattern: "*.ckpt"
           ontologies: []
   versions_cellbender:
@@ -146,3 +140,27 @@ authors:
   - "@nictru"
 maintainers:
   - "@nictru"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/cellbender_webcolors:7086f1163ff0c23c
+      build_id: bd-7086f1163ff0c23c_15
+      scan_id: sc-622d0088319dfa20_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/cellbender_webcolors:aba9c4e1922be2c4
+      build_id: bd-aba9c4e1922be2c4_15
+      scan_id: sc-bad049a5ca3881c7_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/cellbender_webcolors:a9e59fdd83d924f5
+      build_id: bd-a9e59fdd83d924f5_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ba/ba08546563fce93590f0d904b9593ce4e1ec218cb9e593c6a52e762036e92ec4/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/cellbender_webcolors:7bd4a75431186a99
+      build_id: bd-7bd4a75431186a99_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/eb/eb776d66a101bb23e4de98fb2bfe7e51b63d40172b5d61906c157a998a379bdd/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/cellbender/removebackground/.conda-lock/linux_amd64-bd-7086f1163ff0c23c_15.txt
+    linux/arm64:
+      lock_file: modules/nf-core/cellbender/removebackground/.conda-lock/linux_arm64-bd-aba9c4e1922be2c4_15.txt
