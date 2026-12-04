@@ -136,3 +136,27 @@ authors:
   - "@vagkaratzas"
 maintainers:
   - "@vagkaratzas"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/clipkit:2.16.2--ba51c5cfa9790c33
+      build_id: bd-ba51c5cfa9790c33_18
+      scan_id: sc-05b6f458fe3d7037_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/clipkit:2.16.2--27bf945f4ce7047a
+      build_id: bd-27bf945f4ce7047a_18
+      scan_id: sc-9b33dc68cdb6e90b_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/clipkit:2.16.2--028775f9ed5b7144
+      build_id: bd-028775f9ed5b7144_18
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5c/5c5ad65980ce4f519e73b137994ae2ec9658113f99e13ebbea460fd8a1d0399d/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/clipkit:2.16.2--be5a7df19c9a2bc3
+      build_id: bd-be5a7df19c9a2bc3_18
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3f/3f352b1c0e41d4dd8d13709ee18d6092d93523a4e3ca11557cf402f18e40779e/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/clipkit/.conda-lock/linux_amd64-bd-ba51c5cfa9790c33_18.txt
+    linux/arm64:
+      lock_file: modules/nf-core/clipkit/.conda-lock/linux_arm64-bd-27bf945f4ce7047a_18.txt

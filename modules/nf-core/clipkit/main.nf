@@ -6,9 +6,9 @@ process CLIPKIT {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/clipkit:2.11.4--pyhdfd78af_0':
-        'quay.io/biocontainers/clipkit:2.11.4--pyhdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5c/5c5ad65980ce4f519e73b137994ae2ec9658113f99e13ebbea460fd8a1d0399d/data'
+        : 'community.wave.seqera.io/library/clipkit:2.16.2--ba51c5cfa9790c33'}"
 
     input:
     tuple val(meta), path(aln)
