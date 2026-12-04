@@ -6,9 +6,9 @@ process ABRITAMR_RUN {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b6/b6078836553c48db86c8a1d126ca764bc812b11aaeb7222299fe7be3a06ed68e/data'
-        : 'community.wave.seqera.io/library/abritamr:6aee07e42fbc9d88' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/60/60dfae4aa453264ce69a16924a4fcb13a29c81027c0ce694d3aa933db7734108/data'
+        : 'community.wave.seqera.io/library/abritamr:1.3.0--1f9e9b21977a2dcc'}"
 
     input:
     tuple val(meta), path(fasta)
