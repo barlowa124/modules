@@ -6,9 +6,9 @@ process LTRFINDER {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/ltr_finder_parallel:1.1--hdfd78af_0':
-        'quay.io/biocontainers/ltr_finder_parallel:1.1--hdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6f/6f16eb88e03c986d260bb68279038846039b1ac4c9d74305106e951d45e7e5a3/data'
+        : 'community.wave.seqera.io/library/ltr_finder_parallel:1.4--dde08fcad2c75bde'}"
 
     input:
     tuple val(meta), path(fasta)

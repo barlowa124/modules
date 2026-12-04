@@ -20,8 +20,7 @@ tools:
         - "MIT"
       identifier: ""
   - "LTR_Finder":
-      description: An efficient program for finding full-length LTR
-        retrotranspsons in genome sequences
+      description: An efficient program for finding full-length LTR retrotranspsons in genome sequences
       homepage: "https://github.com/xzhub/LTR_Finder"
       documentation: "https://github.com/xzhub/LTR_Finder"
       tool_dev_url: "https://github.com/xzhub/LTR_Finder"
@@ -107,3 +106,27 @@ authors:
   - "@GallVp"
 maintainers:
   - "@GallVp"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/ltr_finder_parallel:1.4--dde08fcad2c75bde
+      build_id: bd-dde08fcad2c75bde_13
+      scan_id: sc-07184cdaef74e239_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/ltr_finder_parallel:1.4--956115d9548e3d02
+      build_id: bd-956115d9548e3d02_13
+      scan_id: sc-d9fe4d4ba29238c7_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/ltr_finder_parallel:1.4--3a60020a519c906e
+      build_id: bd-3a60020a519c906e_13
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6f/6f16eb88e03c986d260bb68279038846039b1ac4c9d74305106e951d45e7e5a3/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/ltr_finder_parallel:1.4--5e4740e1698b4c56
+      build_id: bd-5e4740e1698b4c56_13
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/24/24b06ba4a27a53bfc73d30800af4b4f74fd6e7a451cae2c1392a33568cd13270/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/ltrfinder/.conda-lock/linux_amd64-bd-dde08fcad2c75bde_13.txt
+    linux/arm64:
+      lock_file: modules/nf-core/ltrfinder/.conda-lock/linux_arm64-bd-956115d9548e3d02_13.txt
