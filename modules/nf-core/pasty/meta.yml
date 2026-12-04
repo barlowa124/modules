@@ -89,3 +89,27 @@ authors:
   - "@rpetit3"
 maintainers:
   - "@rpetit3"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/pasty:2.2.1--62b032b25bbd6f23
+      build_id: bd-62b032b25bbd6f23_14
+      scan_id: sc-19e9b086b2272cff_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/pasty:2.2.1--6a891c845b0ec33f
+      build_id: bd-6a891c845b0ec33f_13
+      scan_id: sc-ffe79bcdf9c26a11_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pasty:2.2.1--bf0ac1cc24b8b37d
+      build_id: bd-bf0ac1cc24b8b37d_14
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8b/8bf054faec2764da2a4b79a5c5f0841645ef5b8f655d70137fb5b550d16d1a03/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/pasty:2.2.1--c6fa3e3dbfce028b
+      build_id: bd-c6fa3e3dbfce028b_13
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/29/2906ed2db3b123e215513d067d967c5ba353c74349ea6adf804f0939d0c80bb3/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/pasty/.conda-lock/linux_amd64-bd-62b032b25bbd6f23_14.txt
+    linux/arm64:
+      lock_file: modules/nf-core/pasty/.conda-lock/linux_arm64-bd-6a891c845b0ec33f_13.txt
