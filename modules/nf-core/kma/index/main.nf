@@ -6,9 +6,9 @@ process KMA_INDEX {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4f/4fc6c961562aef21c24b4f2330d9cd7e9bbda162b0d584a5cd5428e0b725e0d6/data':
-        'community.wave.seqera.io/library/kma:1.5.0--eb093e0381fb59ea' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/30/3047b3934ff6d2f17d4fb91e74d934ef87239b9ea82db496f72dc2eeabfc8018/data'
+        : 'community.wave.seqera.io/library/kma:1.7.1--bfc1609fad1b07c2'}"
 
     input:
     tuple val(meta), path(fasta)

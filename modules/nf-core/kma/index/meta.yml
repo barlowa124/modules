@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "kma_index"
 description: This module wraps the index module of the KMA alignment tool.
 keywords:
@@ -9,8 +8,7 @@ keywords:
   - reads
 tools:
   - "kma":
-      description: "Rapid and precise alignment of raw reads against redundant databases
-        with KMA"
+      description: "Rapid and precise alignment of raw reads against redundant databases with KMA"
       homepage: "https://bitbucket.org/genomicepidemiology/kma/src/master/"
       documentation: "https://bitbucket.org/genomicepidemiology/kma/src/master/"
       tool_dev_url: "https://bitbucket.org/genomicepidemiology/kma/src/master/"
@@ -66,3 +64,27 @@ authors:
   - "@krannich479"
 maintainers:
   - "@krannich479"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/kma:1.7.1--bfc1609fad1b07c2
+      build_id: bd-bfc1609fad1b07c2_1
+      scan_id: sc-a343a74dffaaab2a_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/kma:1.7.1--d3e488d93398f7c8
+      build_id: bd-d3e488d93398f7c8_1
+      scan_id: sc-c3f09d7332fdf864_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/kma:1.7.1--efc4470b4a01704b
+      build_id: bd-efc4470b4a01704b_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/30/3047b3934ff6d2f17d4fb91e74d934ef87239b9ea82db496f72dc2eeabfc8018/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/kma:1.7.1--b9fbe2cb11ea56a8
+      build_id: bd-b9fbe2cb11ea56a8_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/73/73fa6dbe2836bd89cba10202d0e89633ccb5a5043163b19a9dda87bda599f0cf/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/kma/index/.conda-lock/linux_amd64-bd-bfc1609fad1b07c2_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/kma/index/.conda-lock/linux_arm64-bd-d3e488d93398f7c8_1.txt
