@@ -81,3 +81,27 @@ authors:
   - "@rpetit3"
 maintainers:
   - "@rpetit3"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/mykrobe:0.13.0--f4b6c32da950fd38
+      build_id: bd-f4b6c32da950fd38_1
+      scan_id: sc-1e25599138f3d377_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/mykrobe:0.13.0--6da5371747de4ab9
+      build_id: bd-6da5371747de4ab9_1
+      scan_id: sc-3f07b96c0d757023_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/mykrobe:0.13.0--a9f4e65a69cbb74b
+      build_id: bd-a9f4e65a69cbb74b_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/98/984e7c24785124800f7833578574f4fb77355288ffde803fc2fe9e620f1ef989/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/mykrobe:0.13.0--39cee7294a678756
+      build_id: bd-39cee7294a678756_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b6/b6b96ec0087a9a2b49418051d137a1e2f37bd7258cfe164858a397707411e05d/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/mykrobe/predict/.conda-lock/linux_amd64-bd-f4b6c32da950fd38_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/mykrobe/predict/.conda-lock/linux_arm64-bd-6da5371747de4ab9_1.txt
