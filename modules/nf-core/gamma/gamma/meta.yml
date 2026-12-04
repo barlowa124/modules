@@ -104,3 +104,17 @@ maintainers:
   - "@sateeshperi"
   - "@rastanton"
   - "@jvhagey"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/gamma:2.2--11d31110dc41b713
+      build_id: bd-11d31110dc41b713_1
+      scan_id: sc-fd46072ce649b85d_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/gamma:2.2--24069a2e1e2cdc80
+      build_id: bd-24069a2e1e2cdc80_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6b/6b2d4b6fc3c7ee82de192f92d7f3847058a9bc5db01ee64f789cb1083182282c/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/gamma/gamma/.conda-lock/linux_amd64-bd-11d31110dc41b713_1.txt
