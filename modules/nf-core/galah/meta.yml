@@ -7,8 +7,7 @@ keywords:
   - metagenomics
 tools:
   - "galah":
-      description: "Galah aims to be a more scalable metagenome assembled genome (MAG)
-        dereplication method."
+      description: "Galah aims to be a more scalable metagenome assembled genome (MAG) dereplication method."
       homepage: "https://github.com/wwood/galah"
       documentation: "https://github.com/wwood/galah"
       tool_dev_url: "https://github.com/wwood/galah"
@@ -54,8 +53,7 @@ output:
             e.g. `[ id:'test', single_end:false ]`
       - "*.tsv":
           type: file
-          description: TSV file in the format `representative_genome` \t
-            `member_genome`
+          description: TSV file in the format `representative_genome` \t `member_genome`
           pattern: "*.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475
@@ -67,8 +65,7 @@ output:
             e.g. `[ id:'test', single_end:false ]`
       - ${prefix}/*:
           type: file
-          description: The representative genomes following dereplication by
-            galah.
+          description: The representative genomes following dereplication by galah.
           pattern: "*"
           ontologies: []
   versions_galah:
@@ -96,3 +93,27 @@ authors:
   - "@prototaxites"
 maintainers:
   - "@prototaxites"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/galah:0.8.0--73c4e6f51eca4d93
+      build_id: bd-73c4e6f51eca4d93_1
+      scan_id: sc-a428fdc16b84149c_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/galah:0.8.0--1d748a6669890f66
+      build_id: bd-1d748a6669890f66_1
+      scan_id: sc-a7bfde281b0eda15_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/galah:0.8.0--b4966e990fbd437d
+      build_id: bd-b4966e990fbd437d_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f4/f4f21759a756b94dc6e98a95e8c4b3fba6e9184d13a2472d240b71b28f35ba5a/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/galah:0.8.0--8990c3c186f20f7b
+      build_id: bd-8990c3c186f20f7b_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2d/2dc81dbd23fc05bbaf401c1674379a3a0d564c817f8550330adf7a4ae800966a/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/galah/.conda-lock/linux_amd64-bd-73c4e6f51eca4d93_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/galah/.conda-lock/linux_arm64-bd-1d748a6669890f66_1.txt

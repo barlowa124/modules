@@ -6,9 +6,9 @@ process GALAH {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/galah:0.4.2--h7b50bb2_1':
-        'quay.io/biocontainers/galah:0.4.2--h7b50bb2_1' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f4/f4f21759a756b94dc6e98a95e8c4b3fba6e9184d13a2472d240b71b28f35ba5a/data'
+        : 'community.wave.seqera.io/library/galah:0.8.0--73c4e6f51eca4d93'}"
 
     input:
     tuple val(meta), path(bins), path(qc_table), val(qc_format)
