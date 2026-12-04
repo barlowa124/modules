@@ -6,9 +6,9 @@ process CRABS_IMPORT {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/crabs:1.0.7--pyhdfd78af_0':
-        'quay.io/biocontainers/crabs:1.0.7--pyhdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7b/7b646a7dccf5d4ca8972fec1820574d9d22543a304f101fa1c73bd777756bb3c/data'
+        : 'community.wave.seqera.io/library/crabs:1.14.0--9c87d45501511e06'}"
 
     input:
     tuple val(meta), path(fasta)

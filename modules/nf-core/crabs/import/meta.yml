@@ -46,8 +46,7 @@ input:
           e.g. `[ id:'sample1' ]`
     - names:
         type: file
-        description: Containing information about the phylogenetic name associated
-          with each taxonomic ID
+        description: Containing information about the phylogenetic name associated with each taxonomic ID
         pattern: "*.dmp"
         ontologies: []
   - - meta4:
@@ -62,8 +61,7 @@ input:
         ontologies: []
   - import_format:
       type: string
-      description: Name of the repository from which the data was downloaded,
-        i.e., BOLD, EMBL, GreenGenes, MIDORI, MITOFISH, NCBI, SILVA, or UNITE.
+      description: Name of the repository from which the data was downloaded, i.e., BOLD, EMBL, GreenGenes, MIDORI, MITOFISH, NCBI, SILVA, or UNITE.
       choices:
         - "bold"
         - "embl"
@@ -112,3 +110,27 @@ authors:
 maintainers:
   - "@famosab"
   - "@a4000"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/crabs:1.14.0--9c87d45501511e06
+      build_id: bd-9c87d45501511e06_1
+      scan_id: sc-34d266744e334691_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/crabs:1.14.0--1c83fe5243179bc5
+      build_id: bd-1c83fe5243179bc5_1
+      scan_id: sc-1f444da30287e16f_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/crabs:1.14.0--1b4d454d5d876ab0
+      build_id: bd-1b4d454d5d876ab0_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7b/7b646a7dccf5d4ca8972fec1820574d9d22543a304f101fa1c73bd777756bb3c/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/crabs:1.14.0--cff5f4ea12a62f87
+      build_id: bd-cff5f4ea12a62f87_20
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/57/57129461fbbb1fa72ec7e4b5b30462fb313578db2c9bd27e952b8390a8ab6714/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/crabs/import/.conda-lock/linux_amd64-bd-9c87d45501511e06_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/crabs/import/.conda-lock/linux_arm64-bd-1c83fe5243179bc5_1.txt
