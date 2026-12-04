@@ -1,7 +1,5 @@
 name: dysgu_run
-
-description: Dysgu calls structural variants (SVs) from mapped sequencing reads.
-  It is designed for accurate and efficient detection of structural variations.
+description: Dysgu calls structural variants (SVs) from mapped sequencing reads. It is designed for accurate and efficient detection of structural variations.
 keywords:
   - structural variants
   - sv
@@ -151,3 +149,27 @@ authors:
 maintainers:
   - "@poddarharsh15"
   - "@nvnieuwk"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/dysgu:1.10.0--1b3c8ea4038d4119
+      build_id: bd-1b3c8ea4038d4119_23
+      scan_id: sc-b38b1ae2d73dc5bc_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/dysgu:1.10.0--6edaaa719a03d413
+      build_id: bd-6edaaa719a03d413_23
+      scan_id: sc-7b3812d671845aef_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/dysgu:1.10.0--8dd6466ea0f5bac4
+      build_id: bd-8dd6466ea0f5bac4_23
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c1/c128c3cc08215c22276f0ec0a8b4b8888ea91c107f8b6c665226053641df4680/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/dysgu:1.10.0--260234974ee27625
+      build_id: bd-260234974ee27625_23
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/43/430da120830f475551ceadde96be1d29245fbc14686441a79508a7feda16cf23/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/dysgu/run/.conda-lock/linux_amd64-bd-1b3c8ea4038d4119_23.txt
+    linux/arm64:
+      lock_file: modules/nf-core/dysgu/run/.conda-lock/linux_arm64-bd-6edaaa719a03d413_23.txt
