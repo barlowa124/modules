@@ -6,9 +6,9 @@ process ULTRA_PIPELINE {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/ultra_bioinformatics:0.1--pyh7cba7a3_1':
-        'quay.io/biocontainers/ultra_bioinformatics:0.1--pyh7cba7a3_1' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f2/f2612d9fa83d8f7baf89979240b447cc40449e3218dbcfbac512dd63018953fd/data'
+        : 'community.wave.seqera.io/library/ultra_bioinformatics:0.3.0--fe27f90ca7fc90b8'}"
 
     input:
     tuple val(meta), path(reads)

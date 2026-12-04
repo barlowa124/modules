@@ -1,6 +1,5 @@
 name: ultra_pipeline
-description: uLTRA aligner - A wrapper around minimap2 to improve small exon
-  detection
+description: uLTRA aligner - A wrapper around minimap2 to improve small exon detection
 keywords:
   - uLTRA
   - index
@@ -93,3 +92,17 @@ maintainers:
   - "@sguizard"
   - "@lassefolkersen"
   - "@ksahlin"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/ultra_bioinformatics:0.3.0--fe27f90ca7fc90b8
+      build_id: bd-fe27f90ca7fc90b8_1
+      scan_id: sc-5925b0404e1bfccc_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/ultra_bioinformatics:0.3.0--8a0d7b6669e74227
+      build_id: bd-8a0d7b6669e74227_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f2/f2612d9fa83d8f7baf89979240b447cc40449e3218dbcfbac512dd63018953fd/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/ultra/pipeline/.conda-lock/linux_amd64-bd-fe27f90ca7fc90b8_1.txt
