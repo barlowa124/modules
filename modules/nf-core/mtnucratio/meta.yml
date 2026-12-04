@@ -1,6 +1,5 @@
 name: mtnucratio
-description: A small Java tool to calculate ratios between MT and nuclear
-  sequencing reads in a given BAM file.
+description: A small Java tool to calculate ratios between MT and nuclear sequencing reads in a given BAM file.
 keywords:
   - mtnucratio
   - ratio
@@ -32,9 +31,7 @@ input:
         ontologies: []
   - mt_id:
       type: string
-      description: Identifier of the contig/chromosome of interest (e.g.
-        chromosome, contig) as in the aligned against reference FASTA file, e.g.
-        mt or chrMT for mitochondria
+      description: Identifier of the contig/chromosome of interest (e.g. chromosome, contig) as in the aligned against reference FASTA file, e.g. mt or chrMT for mitochondria
 output:
   mtnucratio:
     - - meta:
@@ -44,8 +41,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.mtnucratio":
           type: file
-          description: Text file containing metrics (mtreads, mt_cov_avg,
-            nucreads, nuc_cov_avg, mt_nuc_ratio)
+          description: Text file containing metrics (mtreads, mt_cov_avg, nucreads, nuc_cov_avg, mt_nuc_ratio)
           pattern: "*.mtnucratio"
           ontologies: []
   json:
@@ -56,8 +52,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.json":
           type: file
-          description: JSON file, containing metadata map with sample name, tool
-            name and version, and metrics as in txt file
+          description: JSON file, containing metadata map with sample name, tool name and version, and metrics as in txt file
           pattern: "*.json"
           ontologies:
             - edam: http://edamontology.org/format_3464 # JSON
@@ -88,3 +83,27 @@ authors:
   - "@louperelo"
 maintainers:
   - "@louperelo"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/mtnucratio_python_setuptools:c8eeed9fdb9792a2
+      build_id: bd-c8eeed9fdb9792a2_1
+      scan_id: sc-5dd694af7088cc5f_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/mtnucratio_python_setuptools:905bb1c902f3648d
+      build_id: bd-905bb1c902f3648d_1
+      scan_id: sc-21b19e9495e6313c_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/mtnucratio_python_setuptools:9845173c65c81ef0
+      build_id: bd-9845173c65c81ef0_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e2/e242f7c0d6a1a8e661bfeda32111d8d17a8e37c68984fc881d439442aa2bcb46/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/mtnucratio_python_setuptools:db68aee950e4cc64
+      build_id: bd-db68aee950e4cc64_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5f/5f225131542e76453f5afac9b14c9d7179adfd229b6ded53a4dbf2935938ecd2/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/mtnucratio/.conda-lock/linux_amd64-bd-c8eeed9fdb9792a2_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/mtnucratio/.conda-lock/linux_arm64-bd-905bb1c902f3648d_1.txt

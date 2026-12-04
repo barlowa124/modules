@@ -6,9 +6,9 @@ process MTNUCRATIO {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/mtnucratio:0.7--hdfd78af_2' :
-        'quay.io/biocontainers/mtnucratio:0.7--hdfd78af_2' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e2/e242f7c0d6a1a8e661bfeda32111d8d17a8e37c68984fc881d439442aa2bcb46/data'
+        : 'community.wave.seqera.io/library/mtnucratio_python_setuptools:c8eeed9fdb9792a2'}"
 
     input:
     tuple val(meta), path(bam)
