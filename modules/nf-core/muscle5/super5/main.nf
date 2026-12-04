@@ -5,9 +5,9 @@ process MUSCLE5_SUPER5 {
     tag "$meta.id"
     label 'process_medium'
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/mulled-v2-8eb01a3c2755c935d070dd03ff2dee698eeb4466:ceb6e65e00346ed20d0d8078dddf9858a7af0fe2-0':
-        'quay.io/biocontainers/mulled-v2-8eb01a3c2755c935d070dd03ff2dee698eeb4466:ceb6e65e00346ed20d0d8078dddf9858a7af0fe2-0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/70/709865d45d9e6e4bb83b8a5ccfec197b91de0f2b783a58df00f98aee5e35865e/data'
+        : 'community.wave.seqera.io/library/muscle_pigz:37f1fab06ffe20ab'}"
 
     input:
     tuple val(meta), path(fasta)

@@ -1,8 +1,5 @@
 name: "muscle5_super5"
-description: Muscle is a program for creating multiple alignments of amino acid
-  or nucleotide sequences. This particular module uses the super5 algorithm for
-  very big alignments. It can permutate the guide tree according to a set of
-  flags.
+description: Muscle is a program for creating multiple alignments of amino acid or nucleotide sequences. This particular module uses the super5 algorithm for very big alignments. It can permutate the guide tree according to a set of flags.
 keywords:
   - align
   - msa
@@ -36,9 +33,7 @@ input:
           - edam: http://edamontology.org/format_1929 # FASTA
   - compress:
       type: boolean
-      description: Flag representing whether the output MSA should be compressed.
-        Set to true to enable/false to disable compression. Compression is done
-        using pigz, and is multithreaded.
+      description: Flag representing whether the output MSA should be compressed. Set to true to enable/false to disable compression. Compression is done using pigz, and is multithreaded.
 output:
   alignment:
     - - meta:
@@ -48,9 +43,7 @@ output:
             e.g. `[ id:'test', single_end:false ]`
       - "*.aln{.gz,}":
           type: file
-          description: Multiple sequence alignment produced in gzipped FASTA
-            format. If '-perm all' is passed in ext.args, this will be multiple
-            files per input!
+          description: Multiple sequence alignment produced in gzipped FASTA format. If '-perm all' is passed in ext.args, this will be multiple files per input!
           pattern: "*.{aln.gz}"
           ontologies:
             - edam: http://edamontology.org/format_2554 # ALIGNMENT FORMAT TXT
@@ -103,3 +96,27 @@ maintainers:
   - "@alessiovignoli"
   - "@JoseEspinosa"
   - "@lrauschning"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/muscle_pigz:37f1fab06ffe20ab
+      build_id: bd-37f1fab06ffe20ab_3
+      scan_id: sc-b9e9fa3723b4352e_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/muscle_pigz:edcaea9f91d02aac
+      build_id: bd-edcaea9f91d02aac_3
+      scan_id: sc-396bc4817b299ffb_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/muscle_pigz:ee2a2546037ab991
+      build_id: bd-ee2a2546037ab991_3
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/70/709865d45d9e6e4bb83b8a5ccfec197b91de0f2b783a58df00f98aee5e35865e/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/muscle_pigz:2a9e1683ef0cb010
+      build_id: bd-2a9e1683ef0cb010_3
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3c/3c1e0f6e603c8310b96b1ea5f681698d4eebe12dfcb845a06997e817ca86c018/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/muscle5/super5/.conda-lock/linux_amd64-bd-37f1fab06ffe20ab_3.txt
+    linux/arm64:
+      lock_file: modules/nf-core/muscle5/super5/.conda-lock/linux_arm64-bd-edcaea9f91d02aac_3.txt
