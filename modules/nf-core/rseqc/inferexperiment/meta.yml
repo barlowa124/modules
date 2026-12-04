@@ -78,3 +78,27 @@ maintainers:
   - "@drpatelh"
   - "@kevinmenden"
   - "@rhassaine"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/rseqc_r-base:2fab05c627060264
+      build_id: bd-2fab05c627060264_17
+      scan_id: sc-8576f8486648b563_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/rseqc_r-base:150b958e311681a1
+      build_id: bd-150b958e311681a1_17
+      scan_id: sc-0f0bc3ec365f45d1_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/rseqc_r-base:43d10997e3131a47
+      build_id: bd-43d10997e3131a47_17
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d0/d05595f89be71679e657c7bb2e018dd96c7a4c28d59ae2369659a5546c4f77e1/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/rseqc_r-base:a7e2f059b52b4b7d
+      build_id: bd-a7e2f059b52b4b7d_17
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/87/873405e2479d0a1ec1a0e60b0e512d093e3b6638302111119fbba911200829ce/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/rseqc/inferexperiment/.conda-lock/linux_amd64-bd-2fab05c627060264_17.txt
+    linux/arm64:
+      lock_file: modules/nf-core/rseqc/inferexperiment/.conda-lock/linux_arm64-bd-150b958e311681a1_17.txt
