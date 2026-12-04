@@ -6,9 +6,9 @@ process CELLBENDER_MERGE {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c4/c472f392e7bbfc26dca0088c3bd2349aad10f41b002d1288f6b5958c0951d8df/data':
-        'community.wave.seqera.io/library/cellbender_python_webcolors:286b10a91af05a58' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6f/6f820bb08bb2cb7c9d59c75bf614bd7c58b4bf1b3f27df34431ec704b76705d3/data'
+        : 'community.wave.seqera.io/library/cellbender_python_webcolors:0d4cbb5363941f7c'}"
 
     input:
     tuple val(meta), path(filtered), path(unfiltered), path(cellbender_h5)

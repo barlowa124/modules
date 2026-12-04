@@ -1,15 +1,12 @@
 name: cellbender_merge
-description: Module to use CellBender to remove ambient RNA from single-cell
-  RNA-seq data
+description: Module to use CellBender to remove ambient RNA from single-cell RNA-seq data
 keywords:
   - single-cell
   - scRNA-seq
   - ambient RNA removal
 tools:
   - cellbender:
-      description: CellBender is a software package for eliminating technical
-        artifacts from high-throughput single-cell RNA sequencing (scRNA-seq)
-        data.
+      description: CellBender is a software package for eliminating technical artifacts from high-throughput single-cell RNA sequencing (scRNA-seq) data.
       documentation: https://cellbender.readthedocs.io/en/latest/
       tool_dev_url: https://github.com/broadinstitute/CellBender
       licence:
@@ -23,8 +20,7 @@ input:
           e.g. [ id:'test' ]
     - filtered:
         type: file
-        description: AnnData file containing filtered data (without empty
-          droplets)
+        description: AnnData file containing filtered data (without empty droplets)
         pattern: "*.h5ad"
         ontologies: []
     - unfiltered:
@@ -71,3 +67,27 @@ authors:
   - "@nictru"
 maintainers:
   - "@nictru"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/cellbender_python_webcolors:0d4cbb5363941f7c
+      build_id: bd-0d4cbb5363941f7c_15
+      scan_id: sc-dba2157dfa88d36c_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/cellbender_python_webcolors:ee1cfccb8f005362
+      build_id: bd-ee1cfccb8f005362_15
+      scan_id: sc-24bb329d0c0cebaa_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/cellbender_python_webcolors:5192c26cd3c7b64e
+      build_id: bd-5192c26cd3c7b64e_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6f/6f820bb08bb2cb7c9d59c75bf614bd7c58b4bf1b3f27df34431ec704b76705d3/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/cellbender_python_webcolors:6cf8d694ad7e68c5
+      build_id: bd-6cf8d694ad7e68c5_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/30/30a503fbc484cd8f1f5540e16212084184002f18328fc56f6e88986385122d6b/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/cellbender/merge/.conda-lock/linux_amd64-bd-0d4cbb5363941f7c_15.txt
+    linux/arm64:
+      lock_file: modules/nf-core/cellbender/merge/.conda-lock/linux_arm64-bd-ee1cfccb8f005362_15.txt
