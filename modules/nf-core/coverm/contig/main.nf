@@ -7,8 +7,8 @@ process COVERM_CONTIG {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c4/c4402aed2ff8bd062a013369c9049e68bdd159e849b271a227a8ce2727e941e1/data'
-        : 'community.wave.seqera.io/library/coverm:0.7.0--c57cbb9db4d660fb'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/28a5aded86fb6992a360a8d816dfe3bda6ac2bca45678508cba5eab816f0f477/data'
+        : 'community.wave.seqera.io/library/coverm:0.8.0--c979c5e768005601'}"
 
     input:
     tuple val(meta), path(input)

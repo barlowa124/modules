@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "coverm_contig"
 description: Map reads to contigs and estimate coverage
 keywords:
@@ -8,8 +7,7 @@ keywords:
   - coverage
 tools:
   - "coverm":
-      description: "CoverM aims to be a configurable, easy to use and fast DNA read
-        coverage and relative abundance calculator focused on metagenomics applications"
+      description: "CoverM aims to be a configurable, easy to use and fast DNA read coverage and relative abundance calculator focused on metagenomics applications"
       homepage: "https://github.com/wwood/CoverM"
       documentation: "https://wwood.github.io/CoverM/coverm-contig.html"
       tool_dev_url: "https://github.com/wwood/CoverM"
@@ -114,3 +112,25 @@ authors:
   - "@prototaxites"
 maintainers:
   - "@prototaxites"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/coverm:0.8.0--c979c5e768005601
+      build_id: bd-c979c5e768005601_15
+      scan_id: sc-3535465ed8209477_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/coverm:0.8.0--d691d365e01de44f
+      build_id: bd-d691d365e01de44f_15
+      scan_id: sc-f7b2ae71f0c6cc17_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/coverm:0.8.0--6d2ba24a61a57202
+      build_id: bd-6d2ba24a61a57202_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/28a5aded86fb6992a360a8d816dfe3bda6ac2bca45678508cba5eab816f0f477/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/coverm:0.8.0--6e3a752b4ed43f34
+      build_id: ""
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/90/9016dd01f5f38a49e18c2169c33a8424b35d3f3b525cae4da88b12a3cbe621b1/data
+  conda:
+    linux/arm64:
+      lock_file: modules/nf-core/coverm/contig/.conda-lock/linux_arm64-bd-d691d365e01de44f_15.txt
