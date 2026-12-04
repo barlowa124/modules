@@ -6,9 +6,9 @@ process MASHTREE {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/mashtree:1.2.0--pl526h516909a_0' :
-        'quay.io/biocontainers/mashtree:1.2.0--pl526h516909a_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/47/475dc00da728640cbfdb7802040d4597b75f1e3665d77543f5d70ece0cd80fec/data'
+        : 'community.wave.seqera.io/library/mashtree:1.4.6--5eab02b47d019ffc'}"
 
     input:
     tuple val(meta), path(seqs)

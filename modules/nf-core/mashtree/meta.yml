@@ -78,3 +78,27 @@ authors:
   - "@rpetit3"
 maintainers:
   - "@rpetit3"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/mashtree:1.4.6--5eab02b47d019ffc
+      build_id: bd-5eab02b47d019ffc_15
+      scan_id: sc-9cc0f0d84a345564_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/mashtree:1.4.6--eca739a16df30b8b
+      build_id: bd-eca739a16df30b8b_15
+      scan_id: sc-018827e72bcca749_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/mashtree:1.4.6--cefb79e07f4421b8
+      build_id: bd-cefb79e07f4421b8_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/47/475dc00da728640cbfdb7802040d4597b75f1e3665d77543f5d70ece0cd80fec/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/mashtree:1.4.6--2c6172642c36591f
+      build_id: bd-2c6172642c36591f_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/64/64f69289020b37cff2257777cdfe29de8358a048efd0dd633636e772097414dc/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/mashtree/.conda-lock/linux_amd64-bd-5eab02b47d019ffc_15.txt
+    linux/arm64:
+      lock_file: modules/nf-core/mashtree/.conda-lock/linux_arm64-bd-eca739a16df30b8b_15.txt
