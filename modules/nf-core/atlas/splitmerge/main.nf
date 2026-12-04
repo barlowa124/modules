@@ -7,8 +7,8 @@ process ATLAS_SPLITMERGE {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a4/a494a4d166b29fdf9a27ac525c7aa4dc8ec476d0e624d174e6c72a0e87499dab/data'
-        : 'community.wave.seqera.io/library/atlas:0.9.9--18077f78d3bd1a61'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/be/bea4b4fd5e9af4a288ab7d9d02c088cf230c023627b191f473106fc5bff639a4/data'
+        : 'community.wave.seqera.io/library/atlas:2.0.5--386a866e40c45b2b'}"
 
     input:
     tuple val(meta), path(bam), path(bai), path(read_group_settings), path(blacklist)

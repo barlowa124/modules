@@ -101,14 +101,24 @@ maintainers:
 containers:
   docker:
     linux/amd64:
-      name: community.wave.seqera.io/library/atlas:0.9.9--18077f78d3bd1a61
-      build_id: bd-18077f78d3bd1a61_1
-      scan_id: sc-f3e827eab4b797e6_1
+      name: community.wave.seqera.io/library/atlas:2.0.5--386a866e40c45b2b
+      build_id: bd-386a866e40c45b2b_1
+      scan_id: sc-2abb34c601738d79_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/atlas:2.0.5--9028bef18fae21e1
+      build_id: bd-9028bef18fae21e1_1
+      scan_id: sc-0115aaa402593d52_1
   singularity:
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/atlas:0.9.9--852fad8f3f62173f
-      build_id: bd-852fad8f3f62173f_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a4/a494a4d166b29fdf9a27ac525c7aa4dc8ec476d0e624d174e6c72a0e87499dab/data
+      name: oras://community.wave.seqera.io/library/atlas:2.0.5--a2f5ea2365af77d4
+      build_id: bd-a2f5ea2365af77d4_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/be/bea4b4fd5e9af4a288ab7d9d02c088cf230c023627b191f473106fc5bff639a4/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/atlas:2.0.5--c0c4ab7c6aa43e1d
+      build_id: bd-c0c4ab7c6aa43e1d_21
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/94/94e9c3c45e7a86d66ff3d32a24ceb66e69ae44103b971599ee6edc30badec05f/data
   conda:
     linux/amd64:
-      lock_file: modules/nf-core/atlas/call/.conda-lock/linux_amd64-bd-18077f78d3bd1a61_1.txt
+      lock_file: modules/nf-core/atlas/call/.conda-lock/linux_amd64-bd-386a866e40c45b2b_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/atlas/call/.conda-lock/linux_arm64-bd-9028bef18fae21e1_1.txt
