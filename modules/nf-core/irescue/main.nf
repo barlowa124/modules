@@ -6,9 +6,9 @@ process IRESCUE {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/irescue:1.1.2--pyhdfd78af_0':
-        'quay.io/biocontainers/irescue:1.1.2--pyhdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a6/a64a5a7a25557ae93dcd74926d0c9031d08e17bb1a8a94c54ee8069f2fe024e2/data'
+        : 'community.wave.seqera.io/library/irescue:1.2.0--f6ba301469620d8b'}"
 
     input:
     tuple val(meta), path(bam)

@@ -6,8 +6,7 @@ keywords:
   - repeats
 tools:
   - "irescue":
-      description: "IRescue is a tool for uncertainty-aware quantification of transposable
-        elements expression in scRNA-seq"
+      description: "IRescue is a tool for uncertainty-aware quantification of transposable elements expression in scRNA-seq"
       homepage: "https://pypi.org/project/IRescue"
       documentation: "https://pypi.org/project/IRescue"
       tool_dev_url: "https://github.com/bodegalab/irescue"
@@ -107,3 +106,27 @@ authors:
   - "@bepoli"
 maintainers:
   - "@bepoli"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/irescue:1.2.0--f6ba301469620d8b
+      build_id: bd-f6ba301469620d8b_1
+      scan_id: sc-5fa58d3dd4592c60_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/irescue:1.2.0--5cd4c120407b26ee
+      build_id: bd-5cd4c120407b26ee_1
+      scan_id: sc-522fed960b1efa6b_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/irescue:1.2.0--f90496358916b38f
+      build_id: bd-f90496358916b38f_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a6/a64a5a7a25557ae93dcd74926d0c9031d08e17bb1a8a94c54ee8069f2fe024e2/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/irescue:1.2.0--0e5148b4b1948b82
+      build_id: bd-0e5148b4b1948b82_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/26/26da86d8bd081ce0c639fda33e744a96b7ae53a67c8103fcc3d411447ed6dc3a/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/irescue/.conda-lock/linux_amd64-bd-f6ba301469620d8b_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/irescue/.conda-lock/linux_arm64-bd-5cd4c120407b26ee_1.txt
