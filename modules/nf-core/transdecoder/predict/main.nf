@@ -6,9 +6,9 @@ process TRANSDECODER_PREDICT {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/transdecoder:5.7.1--pl5321hdfd78af_0':
-        'quay.io/biocontainers/transdecoder:5.7.1--pl5321hdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9c/9c5a18739d8f50ca6236aa3baf4c8e4b8c4df2bffc2073860eb1a15db1582a3e/data'
+        : 'community.wave.seqera.io/library/transdecoder:7.0.0--09e90d640ef1df72'}"
 
     input:
     tuple val(meta), path(fasta)
