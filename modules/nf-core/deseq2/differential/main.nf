@@ -6,9 +6,9 @@ process DESEQ2_DIFFERENTIAL {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/67/6713fae254ef549c08f00905da36abadefa357892de60180b7e2021a87d80c5d/data' :
-        'community.wave.seqera.io/library/bioconductor-deseq2_bioconductor-limma_bioconductor-apeglm:7fccb58b6c45d084' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ca/ca257baba09fcdc9ed08519a4e573562cc49f40e558a568c62ee93c93cb90bf9/data'
+        : 'community.wave.seqera.io/library/bioconductor-apeglm_bioconductor-deseq2_bioconductor-limma:17258b8b5c4ca1b9'}"
 
     input:
     tuple val(meta), val(contrast_variable), val(reference), val(target), val(formula), val(comparison)
