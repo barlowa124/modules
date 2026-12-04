@@ -7,16 +7,14 @@ keywords:
   - duplex
 tools:
   - "fgbio":
-      description: "A set of tools for working with genomic and high throughput sequencing
-        data, including UMIs"
+      description: "A set of tools for working with genomic and high throughput sequencing data, including UMIs"
       homepage: "http://fulcrumgenomics.github.io/fgbio/"
       documentation: "http://fulcrumgenomics.github.io/fgbio/"
       tool_dev_url: "https://github.com/fulcrumgenomics/fgbio"
       licence: ["MIT"]
       identifier: biotools:fgbio
   - "r-ggplot2":
-      description: "ggplot2 is a system for declaratively creating graphics, based on
-        The Grammar of Graphics. "
+      description: "ggplot2 is a system for declaratively creating graphics, based on The Grammar of Graphics. "
       homepage: "https://ggplot2.tidyverse.org/"
       documentation: "https://ggplot2.tidyverse.org/"
       tool_dev_url: "https://github.com/tidyverse/ggplot2"
@@ -31,17 +29,12 @@ input:
           e.g. `[ id:'sample1' ]`
     - grouped_bam:
         type: file
-        description: It has to be either 1)The exact BAM output by the
-          GroupReadsByUmi tool (in the sort-order it was produced in) 2)A BAM file
-          that has MI tags present on all reads (usually set by GroupReadsByUmi
-          and has been sorted with SortBam into TemplateCoordinate order.
+        description: It has to be either 1)The exact BAM output by the GroupReadsByUmi tool (in the sort-order it was produced in) 2)A BAM file that has MI tags present on all reads (usually set by GroupReadsByUmi and has been sorted with SortBam into TemplateCoordinate order.
         pattern: "*.bam"
         ontologies: []
     - interval_list:
         type: file
-        description: Calculation of metrics may be restricted to a set of regions
-          using the --intervals parameter. The file format is descripted here
-          https://samtools.github.io/htsjdk/javadoc/htsjdk/index.html?htsjdk/samtools/util/Interval.html
+        description: Calculation of metrics may be restricted to a set of regions using the --intervals parameter. The file format is descripted here https://samtools.github.io/htsjdk/javadoc/htsjdk/index.html?htsjdk/samtools/util/Interval.html
         pattern: "*.{tsv|txt|interval_list}"
         ontologies: []
 output:
@@ -53,8 +46,7 @@ output:
             e.g. `[ id:'sample1' ]`
       - "**.family_sizes.txt":
           type: file
-          description: Metrics on the frequency of different types of families of
-            different sizes
+          description: Metrics on the frequency of different types of families of different sizes
           pattern: "*.txt"
           ontologies: []
   duplex_family_sizes:
@@ -65,8 +57,7 @@ output:
             e.g. `[ id:'sample1' ]`
       - "**.duplex_family_sizes.txt":
           type: file
-          description: Metrics on the frequency of duplex tag families by the
-            number of observations from each strand
+          description: Metrics on the frequency of duplex tag families by the number of observations from each strand
           pattern: "*.txt"
           ontologies: []
   duplex_yield_metrics:
@@ -77,8 +68,7 @@ output:
             e.g. `[ id:'sample1' ]`
       - "**.duplex_yield_metrics.txt":
           type: file
-          description: Summary QC metrics produced using 5%, 10%, 15%...100% of
-            the data
+          description: Summary QC metrics produced using 5%, 10%, 15%...100% of the data
           pattern: "*.txt"
           ontologies: []
   umi_counts:
@@ -89,8 +79,7 @@ output:
             e.g. `[ id:'sample1' ]`
       - "**.umi_counts.txt":
           type: file
-          description: Metrics on the frequency of observations of UMIs within
-            reads and tag families
+          description: Metrics on the frequency of observations of UMIs within reads and tag families
           pattern: "*.txt"
           ontologies: []
   duplex_qc:
@@ -101,8 +90,7 @@ output:
             e.g. `[ id:'sample1' ]`
       - "**.duplex_qc.pdf":
           type: file
-          description: A series of plots generated from the preceding metrics
-            files for visualization
+          description: A series of plots generated from the preceding metrics files for visualization
           pattern: "*.pdf"
           ontologies: []
   duplex_umi_counts:
@@ -113,8 +101,7 @@ output:
             e.g. `[ id:'sample1' ]`
       - "**.duplex_umi_counts.txt":
           type: file
-          description: Metrics on the frequency of observations of duplex UMIs
-            within reads and tag families.
+          description: Metrics on the frequency of observations of duplex UMIs within reads and tag families.
           pattern: "*.txt"
           ontologies: []
   versions_fgbio:
@@ -163,3 +150,27 @@ authors:
   - "@georgiakes"
 maintainers:
   - "@georgiakes"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/fgbio_r-ggplot2:b796ce5a3f776b1d
+      build_id: bd-b796ce5a3f776b1d_17
+      scan_id: sc-52b546429d3e7f6b_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/fgbio_r-ggplot2:edbd5cbbd4a53b16
+      build_id: bd-edbd5cbbd4a53b16_17
+      scan_id: sc-86875f928d237338_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/fgbio_r-ggplot2:5758b8e2848505c4
+      build_id: bd-5758b8e2848505c4_17
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/68/68937de0e7a40d54f6f5a026d2e26575de0686cb07aad8256c45ac9a42e1e6db/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/fgbio_r-ggplot2:f2c182c1f392b7c9
+      build_id: bd-f2c182c1f392b7c9_17
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/10/108b15f8c3b7729fb0071b499cf7e2c8ca208f77391880ebbba800866d4d022b/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/fgbio/collectduplexseqmetrics/.conda-lock/linux_amd64-bd-b796ce5a3f776b1d_17.txt
+    linux/arm64:
+      lock_file: modules/nf-core/fgbio/collectduplexseqmetrics/.conda-lock/linux_arm64-bd-edbd5cbbd4a53b16_17.txt
