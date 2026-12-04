@@ -7,8 +7,8 @@ process PANACUS_HISTGROWTH {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/panacus:0.2.3--h031d066_0'
-        : 'quay.io/biocontainers/panacus:0.2.3--h031d066_0'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/89/89bb157c1e258072dc3710626fec30f870e4d294c8bbe352c682e189c1edc4b9/data'
+        : 'community.wave.seqera.io/library/panacus:0.5.3--5541c244927d2396'}"
 
     input:
     tuple val(meta), path(gfa)

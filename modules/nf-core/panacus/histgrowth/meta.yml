@@ -83,3 +83,27 @@ authors:
 maintainers:
   - "@heringerp"
   - "@subwaystation"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/panacus:0.5.3--5541c244927d2396
+      build_id: bd-5541c244927d2396_1
+      scan_id: sc-f0fe727a190933bc_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/panacus:0.5.3--a689aa7957827dd0
+      build_id: bd-a689aa7957827dd0_1
+      scan_id: sc-6a053b2eb63bc263_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/panacus:0.5.3--bceddf2168cc664e
+      build_id: bd-bceddf2168cc664e_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/89/89bb157c1e258072dc3710626fec30f870e4d294c8bbe352c682e189c1edc4b9/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/panacus:0.5.3--2e0b555925697be7
+      build_id: bd-2e0b555925697be7_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/fc/fcf1febbd7045ef04d7e299cff9035a86649370d5e2d765438f57957589a8835/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/panacus/histgrowth/.conda-lock/linux_amd64-bd-5541c244927d2396_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/panacus/histgrowth/.conda-lock/linux_arm64-bd-a689aa7957827dd0_1.txt
