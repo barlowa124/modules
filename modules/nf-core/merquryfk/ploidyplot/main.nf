@@ -6,9 +6,9 @@ process MERQURYFK_PLOIDYPLOT {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7d/7d113fd30596756ca41c1651aecff1dfde15d2f08dc34996e5b89c7eabd50ab1/data' :
-        'community.wave.seqera.io/library/fastk_merquryfk_r-argparse_r-cowplot_pruned:985041255d013130' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/45/45d8ceab1e1f114b303faee6f72a98003147ddc74b1c2154664c59a65ee01c91/data'
+        : 'community.wave.seqera.io/library/fastk_merquryfk_r-argparse_r-cowplot_pruned:d1ba99f30fb7e271'}"
 
     input:
     tuple val(meta), path(fastk_hist), path(fastk_ktab)
