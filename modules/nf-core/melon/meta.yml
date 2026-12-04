@@ -1,6 +1,5 @@
 name: "melon"
-description: Performs taxonomic profiling of long metagenomic reads against the
-  melon database
+description: Performs taxonomic profiling of long metagenomic reads against the melon database
 keywords:
   - profile
   - metagenomics
@@ -10,8 +9,7 @@ keywords:
   - nanopore
 tools:
   - "melon":
-      description: "Melon: metagenomic long-read-based taxonomic identification and
-        quantification using marker genes"
+      description: "Melon: metagenomic long-read-based taxonomic identification and quantification using marker genes"
       homepage: "https://github.com/xinehc/melon"
       documentation: "https://github.com/xinehc/melon"
       tool_dev_url: "https://github.com/xinehc/melon"
@@ -36,8 +34,7 @@ input:
       description: Melon database.
   - k2_db:
       type: directory
-      description: Kraken2 database for pre-filtering of non-prokaryotic reads
-        (needs to include at least human and fungi).
+      description: Kraken2 database for pre-filtering of non-prokaryotic reads (needs to include at least human and fungi).
 output:
   tsv_output:
     - - meta:
@@ -47,8 +44,7 @@ output:
             e.g. `[ id:'test', single_end:true ]`.
       - ${prefix}/*.tsv:
           type: file
-          description: Melon output tsv file containing taxonomic profiling
-            results.
+          description: Melon output tsv file containing taxonomic profiling results.
           pattern: "*.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475 # TSV
@@ -60,8 +56,7 @@ output:
             e.g. `[ id:'test', single_end:true ]`.
       - ${prefix}/*.json:
           type: file
-          description: Melon output json file containing per-read taxonomic
-            classification results.
+          description: Melon output json file containing per-read taxonomic classification results.
           pattern: "*.json"
           ontologies:
             - edam: http://edamontology.org/format_3464 # JSON
@@ -124,3 +119,27 @@ authors:
   - "@eparisis"
 maintainers:
   - "@eparisis"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/diamond_melon:28ee212ec35db673
+      build_id: bd-28ee212ec35db673_21
+      scan_id: sc-187a078ba4678d57_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/diamond_melon:c3c8732746986680
+      build_id: bd-c3c8732746986680_21
+      scan_id: sc-6f5d1f11dacc39a1_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/diamond_melon:4841b17db19426d9
+      build_id: bd-4841b17db19426d9_21
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/69/6997bb3d1f4845662d324124bc2214294d173ba083c092063709ec3bc6887312/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/diamond_melon:fcd80107e78e615a
+      build_id: bd-fcd80107e78e615a_21
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/dc/dca9f06dc2a2a210ea4d730962e34a90b618ec97fa0b8bd33b6516090ec12b7a/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/melon/.conda-lock/linux_amd64-bd-28ee212ec35db673_21.txt
+    linux/arm64:
+      lock_file: modules/nf-core/melon/.conda-lock/linux_arm64-bd-c3c8732746986680_21.txt

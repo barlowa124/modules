@@ -6,9 +6,9 @@ process MELON {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/melon:0.2.5--pyhdfd78af_0':
-        'quay.io/biocontainers/melon:0.2.5--pyhdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/69/6997bb3d1f4845662d324124bc2214294d173ba083c092063709ec3bc6887312/data'
+        : 'community.wave.seqera.io/library/diamond_melon:28ee212ec35db673'}"
 
     input:
     tuple val(meta), path(reads)
