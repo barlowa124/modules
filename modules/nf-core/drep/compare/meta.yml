@@ -1,6 +1,5 @@
 name: "drep_compare"
-description: Performs rapid genome comparisons for a group of genomes and visualize
-  their relatedness
+description: Performs rapid genome comparisons for a group of genomes and visualize their relatedness
 keywords:
   - drep
   - genome
@@ -43,8 +42,7 @@ output:
             e.g. `[ id:'sample1', single_end:false ]`
       - ${prefix}:
           type: directory
-          description: Directory containing output files, such as PDF figures and intermediate
-            tables for use in dRep dereplicate
+          description: Directory containing output files, such as PDF figures and intermediate tables for use in dRep dereplicate
           pattern: "${prefix}/"
           ontologies:
             - edam: http://edamontology.org/data_1049 # Directory
@@ -73,3 +71,27 @@ authors:
   - "@jfy133"
 maintainers:
   - "@jfy133"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/drep_pandas:f072cae834126729
+      build_id: bd-f072cae834126729_14
+      scan_id: sc-dd78ed96f62acbfd_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/drep_pandas:dc3c33cb5191d438
+      build_id: bd-dc3c33cb5191d438_14
+      scan_id: sc-ba9e493862b59b41_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/drep_pandas:4dc4389975ebf1c6
+      build_id: bd-4dc4389975ebf1c6_14
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b4/b4675303b262cc8bbac1ebe2244e041f20f688a215cdeaaef16bcf2151fa4d9f/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/drep_pandas:9729a441b958ceb7
+      build_id: bd-9729a441b958ceb7_14
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5e/5e64e3177a11902cd93c04b0e7335b7435bbe3f5dcef4681cefa9ecf922cb73a/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/drep/compare/.conda-lock/linux_amd64-bd-f072cae834126729_14.txt
+    linux/arm64:
+      lock_file: modules/nf-core/drep/compare/.conda-lock/linux_arm64-bd-dc3c33cb5191d438_14.txt

@@ -7,8 +7,8 @@ process DREP_DEREPLICATE {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/drep:3.6.2--pyhdfd78af_0'
-        : 'quay.io/biocontainers/drep:3.6.2--pyhdfd78af_0'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b4/b4675303b262cc8bbac1ebe2244e041f20f688a215cdeaaef16bcf2151fa4d9f/data'
+        : 'community.wave.seqera.io/library/drep_pandas:f072cae834126729'}"
 
     input:
     tuple val(meta), path(fastas, stageAs: 'input_fastas/*')
