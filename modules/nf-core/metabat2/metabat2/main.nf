@@ -7,8 +7,8 @@ process METABAT2_METABAT2 {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/metabat2:2.17--hd498684_0'
-        : 'quay.io/biocontainers/metabat2:2.17--hd498684_0'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c1/c1ad2b375975ec5a1b0bb1a056cb59aaebc73100770e23c19a642b438dd3c45e/data'
+        : 'community.wave.seqera.io/library/metabat2:2.18_23_gc869c52--8d3c4914f36a0d18'}"
 
     input:
     tuple val(meta), path(fasta, stageAs: 'input_bins/'), path(depth)

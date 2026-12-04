@@ -68,8 +68,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.unbinned.fa.gz":
           type: file
-          description: Contigs that pass length and depth filtering but could not
-            be binned
+          description: Contigs that pass length and depth filtering but could not be binned
           pattern: "*.unbinned.fa.gz"
           ontologies:
             - edam: http://edamontology.org/format_3989 # GZIP format
@@ -126,3 +125,27 @@ authors:
 maintainers:
   - "@maxibor"
   - "@jfy133"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/metabat2:2.18_23_gc869c52--8d3c4914f36a0d18
+      build_id: bd-8d3c4914f36a0d18_1
+      scan_id: sc-0db746185d338821_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/metabat2:2.18_23_gc869c52--33cd3973e8885033
+      build_id: bd-33cd3973e8885033_1
+      scan_id: sc-0f2039e70f176913_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/metabat2:2.18_23_gc869c52--6cf778e3882dde8c
+      build_id: bd-6cf778e3882dde8c_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c1/c1ad2b375975ec5a1b0bb1a056cb59aaebc73100770e23c19a642b438dd3c45e/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/metabat2:2.18_23_gc869c52--3727b43fa6c6926d
+      build_id: bd-3727b43fa6c6926d_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3aeb0d5028fad68960520bd0b6490fb58f1a58916368661aea3857817ab4b3fa/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/metabat2/metabat2/.conda-lock/linux_amd64-bd-8d3c4914f36a0d18_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/metabat2/metabat2/.conda-lock/linux_arm64-bd-33cd3973e8885033_1.txt
