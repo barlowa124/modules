@@ -6,9 +6,9 @@ process FAQCS {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/faqcs:2.10--r41h9a82719_2' :
-        'quay.io/biocontainers/faqcs:2.10--r41h9a82719_2' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/53/531a2ec6aed87eec5b12a90bf6c7d9fc688d905f1568bb15f41dd0c0df113d25/data'
+        : 'community.wave.seqera.io/library/faqcs:2.12--f121ec67a5f7bf2f'}"
 
     input:
     tuple val(meta), path(reads)

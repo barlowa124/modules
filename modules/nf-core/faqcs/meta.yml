@@ -1,6 +1,5 @@
 name: faqcs
-description: Perform adapter and quality trimming on sequencing reads with
-  reporting
+description: Perform adapter and quality trimming on sequencing reads with reporting
 keywords:
   - trimming
   - quality control
@@ -82,8 +81,7 @@ output:
             e.g. [ id:'test', single_end:false ]
       - "*.discard.fastq.gz":
           type: file
-          description: Reads that failed the preprocessing (Optional with
-            --discard args setting)
+          description: Reads that failed the preprocessing (Optional with --discard args setting)
           pattern: "*discard.fastq.gz"
           ontologies:
             - edam: http://edamontology.org/format_3989 # GZIP format
@@ -139,3 +137,27 @@ maintainers:
   - "@mjcipriano"
   - "@sateeshperi"
   - "@hseabolt"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/faqcs:2.12--f121ec67a5f7bf2f
+      build_id: bd-f121ec67a5f7bf2f_1
+      scan_id: sc-24c1c540fe8e7e78_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/faqcs:2.12--fdc0cc2ef56d1933
+      build_id: bd-fdc0cc2ef56d1933_1
+      scan_id: sc-6cdbfaa42ebffa19_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/faqcs:2.12--3db7958a1b3fffcd
+      build_id: bd-3db7958a1b3fffcd_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/53/531a2ec6aed87eec5b12a90bf6c7d9fc688d905f1568bb15f41dd0c0df113d25/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/faqcs:2.12--80e38cbf0f2a7858
+      build_id: bd-80e38cbf0f2a7858_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/66/6645a9224835b0f2c2f6c1f2164c45d50667048bc70e29543ffe5fc250a405a9/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/faqcs/.conda-lock/linux_amd64-bd-f121ec67a5f7bf2f_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/faqcs/.conda-lock/linux_arm64-bd-fdc0cc2ef56d1933_1.txt
