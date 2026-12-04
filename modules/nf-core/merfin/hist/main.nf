@@ -6,9 +6,9 @@ process MERFIN_HIST {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/merfin:1.0--h4ac6f70_2':
-        'quay.io/biocontainers/merfin:1.0--h4ac6f70_2' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/da/da271501d92a2e9d36dae52007f3ea4c35dc4e1177bb10892bdf76f176e454b2/data'
+        : 'community.wave.seqera.io/library/merfin:1.1--1219e8485f43f3d7'}"
 
     input:
     tuple val(meta), path(fasta_assembly)   // Required Input -sequence files can be FASTA or FASTQ; uncompressed, gz compressed.
