@@ -62,3 +62,27 @@ authors:
 maintainers:
   - "@rafalstepien"
   - "@khoroshevskyi"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/eido_peppy:5f25d4b4ac04c7f1
+      build_id: bd-5f25d4b4ac04c7f1_18
+      scan_id: sc-2337d95d491b4082_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/eido_peppy:9e20b999eef671d9
+      build_id: bd-9e20b999eef671d9_18
+      scan_id: sc-9c3581a378a92f8a_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/eido_peppy:6ed4971cf65ada94
+      build_id: bd-6ed4971cf65ada94_18
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/06/06e55b037ea34ddbb504aae2bb5de9d9e147c36e764fcd362ecf4963db373a1e/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/eido_peppy:8f9390fb5df75053
+      build_id: bd-8f9390fb5df75053_18
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d9/d98149751cf4927dafdaf6202b7ef65f47f586109e84066cd3828061f050d748/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/eido/validate/.conda-lock/linux_amd64-bd-5f25d4b4ac04c7f1_18.txt
+    linux/arm64:
+      lock_file: modules/nf-core/eido/validate/.conda-lock/linux_arm64-bd-9e20b999eef671d9_18.txt
