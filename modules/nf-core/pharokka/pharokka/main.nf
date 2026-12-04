@@ -6,9 +6,9 @@ process PHAROKKA_PHAROKKA {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/pharokka:1.9.1--pyhdfd78af_0':
-        'quay.io/biocontainers/pharokka:1.9.1--pyhdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b0/b0d74a544647af422727216d7e73064185ae7cc292862ca1ef45cbb80d9e2e5e/data'
+        : 'community.wave.seqera.io/library/phanotate_pharokka:f0b9333bdcb8bf4a'}"
 
     input:
     tuple val(meta), path(phage_fasta)

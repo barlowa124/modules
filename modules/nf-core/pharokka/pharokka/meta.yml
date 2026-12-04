@@ -143,3 +143,17 @@ authors:
   - "@CarsonJM"
 maintainers:
   - "@CarsonJM"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/phanotate_pharokka:f0b9333bdcb8bf4a
+      build_id: bd-f0b9333bdcb8bf4a_1
+      scan_id: sc-5ff32a1bc0a1e399_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/phanotate_pharokka:fc50368369e5c5fa
+      build_id: bd-fc50368369e5c5fa_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b0/b0d74a544647af422727216d7e73064185ae7cc292862ca1ef45cbb80d9e2e5e/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/pharokka/pharokka/.conda-lock/linux_amd64-bd-f0b9333bdcb8bf4a_1.txt
