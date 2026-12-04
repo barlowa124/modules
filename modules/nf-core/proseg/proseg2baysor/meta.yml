@@ -1,14 +1,12 @@
 name: "proseg2baysor"
-description: Convert proseg outputs to baysor format for import to Xenium
-  explorer
+description: Convert proseg outputs to baysor format for import to Xenium explorer
 keywords:
   - segmentation
   - spatial
   - transcriptomics
 tools:
   - "proseg":
-      description: "Proseg (probabilistic segmentation) is a cell segmentation method
-        for in situ spatial transcriptomics."
+      description: "Proseg (probabilistic segmentation) is a cell segmentation method for in situ spatial transcriptomics."
       homepage: "https://github.com/dcjones/proseg"
       documentation: "https://github.com/dcjones/proseg"
       tool_dev_url: "https://github.com/dcjones/proseg"
@@ -44,8 +42,7 @@ output:
           description: Groovy Map containing sample information
       - ${prefix}_transcript-metadata.csv:
           type: file
-          description: Transcript ids, genes, revised positions, assignment
-            probability, etc.
+          description: Transcript ids, genes, revised positions, assignment probability, etc.
           pattern: "*transcript-metadata.csv.gz"
           ontologies:
             - edam: http://edamontology.org/format_3752
@@ -77,3 +74,27 @@ authors:
 maintainers:
   - "@derrik-gratz"
   - "@khersameesh24"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/rust-proseg:3.2.0--690eeff5f0bc255f
+      build_id: bd-690eeff5f0bc255f_18
+      scan_id: sc-342c782ebcb713a7_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/rust-proseg:3.2.0--79fc5da1f9a00e3e
+      build_id: bd-79fc5da1f9a00e3e_18
+      scan_id: sc-28f680b96659ad14_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/rust-proseg:3.2.0--16ee4e4d5057473e
+      build_id: bd-16ee4e4d5057473e_18
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4c/4c30d831052fafa228c7645148dc14db9147e5cf08832583fe96a80da69d4be9/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/rust-proseg:3.2.0--a1d2b3d1f269b8e4
+      build_id: bd-a1d2b3d1f269b8e4_18
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/90/90df00830806179ffa4747f2ae1802b122a5dff3461f3b16fbb4786f880aba92/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/proseg/proseg2baysor/.conda-lock/linux_amd64-bd-690eeff5f0bc255f_18.txt
+    linux/arm64:
+      lock_file: modules/nf-core/proseg/proseg2baysor/.conda-lock/linux_arm64-bd-79fc5da1f9a00e3e_18.txt

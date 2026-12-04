@@ -6,9 +6,9 @@ process PROSEG {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5c/5c9a638dd3ab6d2ce5f366a8aaec27dc34dcf2914f01112a22b855c71bf58a7b/data' :
-        'community.wave.seqera.io/library/rust-proseg:3.1.1--5dbb81bc6361cb10'}"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4c/4c30d831052fafa228c7645148dc14db9147e5cf08832583fe96a80da69d4be9/data'
+        : 'community.wave.seqera.io/library/rust-proseg:3.2.0--690eeff5f0bc255f'}"
 
     input:
     tuple val(meta), path(transcripts)
