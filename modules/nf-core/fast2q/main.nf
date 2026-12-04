@@ -7,9 +7,9 @@ process FAST2Q {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/fast2q:2.7.2--pyh7e72e81_0' :
-        'quay.io/biocontainers/fast2q:2.7.2--pyh7e72e81_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/be/be64d0dd7f7105d07ec0e8609142ec7aca03f1055369889f0eaf23715474e19c/data'
+        : 'community.wave.seqera.io/library/fast2q_python_setuptools:92a495222ae8041a'}"
 
     input:
     tuple val(meta), path(fastq)

@@ -23,8 +23,7 @@ input:
           e.g. [ id:'test']
     - fastq:
         type: directory
-        description: Folder with FASTQ file(s). 2FAST2Q automatically picks up all
-          the FASTQ files inside the provided folder.
+        description: Folder with FASTQ file(s). 2FAST2Q automatically picks up all the FASTQ files inside the provided folder.
         pattern: "*.{fastq,gz}"
   - - meta2:
         type: map
@@ -33,9 +32,7 @@ input:
           e.g. [ id:'library_name', multiple_features_per_read:false ]
     - library:
         type: file
-        description: .csv library file following the ´Feature_name,sequence´ or
-          ´Feature_name,sequence1:sequence2´ format. See 2FAST2Q instructions for
-          more information.
+        description: .csv library file following the ´Feature_name,sequence´ or ´Feature_name,sequence1:sequence2´ format. See 2FAST2Q instructions for more information.
         pattern: "*.csv"
         ontologies:
           - edam: http://edamontology.org/format_3752 # CSV
@@ -120,3 +117,27 @@ authors:
   - "@afombravo"
 maintainers:
   - "@afombravo"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/fast2q_python_setuptools:92a495222ae8041a
+      build_id: bd-92a495222ae8041a_15
+      scan_id: sc-c9446869a2f34fb9_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/fast2q_python_setuptools:c6837cde6bbbca72
+      build_id: bd-c6837cde6bbbca72_15
+      scan_id: sc-e909edb2a4a43ffb_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/fast2q_python_setuptools:556ca53288f3f05a
+      build_id: bd-556ca53288f3f05a_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/be/be64d0dd7f7105d07ec0e8609142ec7aca03f1055369889f0eaf23715474e19c/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/fast2q_python_setuptools:4dade9587dae5ac3
+      build_id: bd-4dade9587dae5ac3_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/70/70363ebe6ad37e861be52473acf6476d3e40772c1bcf3b3a1f7d77e418135382/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/fast2q/.conda-lock/linux_amd64-bd-92a495222ae8041a_15.txt
+    linux/arm64:
+      lock_file: modules/nf-core/fast2q/.conda-lock/linux_arm64-bd-c6837cde6bbbca72_15.txt
