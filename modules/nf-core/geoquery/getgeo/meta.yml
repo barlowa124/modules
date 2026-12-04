@@ -71,3 +71,27 @@ authors:
 maintainers:
   - "@azedinez"
   - "@pinin4fjords"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/bioconductor-geoquery_r-base:eab43b46848a79b3
+      build_id: bd-eab43b46848a79b3_16
+      scan_id: sc-6ae5da524153306e_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/bioconductor-geoquery_r-base:6c9769f4aff06617
+      build_id: bd-6c9769f4aff06617_15
+      scan_id: sc-6924a6d3ae7dc2b4_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/bioconductor-geoquery_r-base:22569c78d7983eee
+      build_id: bd-22569c78d7983eee_16
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c4/c4b83ebea69091b4ba26fb91b75eff9b30f96b2d74f4a39a263a24fc76ee5ccc/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/bioconductor-geoquery_r-base:1123dc8a242760c2
+      build_id: bd-1123dc8a242760c2_15
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/82/82524ae94b76364e4eca75cc42d38d998d52cbed1fa587b7a048304530cb0335/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/geoquery/getgeo/.conda-lock/linux_amd64-bd-eab43b46848a79b3_16.txt
+    linux/arm64:
+      lock_file: modules/nf-core/geoquery/getgeo/.conda-lock/linux_arm64-bd-6c9769f4aff06617_15.txt

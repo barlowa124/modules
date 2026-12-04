@@ -6,9 +6,9 @@ process GEOQUERY_GETGEO {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c3/c367777a9f3947bdfc464c3cec52d33d2862c5e909fa77e13455f8c1d177767b/data' :
-        'community.wave.seqera.io/library/bioconductor-geoquery_r-base:8547a00389cd568a' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c4/c4b83ebea69091b4ba26fb91b75eff9b30f96b2d74f4a39a263a24fc76ee5ccc/data'
+        : 'community.wave.seqera.io/library/bioconductor-geoquery_r-base:eab43b46848a79b3'}"
 
     input:
     tuple val(meta), val(querygse)
