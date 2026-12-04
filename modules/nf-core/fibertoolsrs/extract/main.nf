@@ -6,9 +6,9 @@ process FIBERTOOLSRS_EXTRACT {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/fibertools-rs:0.8.2--h3b373d1_0':
-        'quay.io/biocontainers/fibertools-rs:0.8.2--h3b373d1_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9c/9cdc426cd9c659b3271aab8a85846bef3c8132172e4b59949054022078adf907/data'
+        : 'community.wave.seqera.io/library/fibertools-rs:0.13.1--0ebd039bbcfe450d'}"
 
     input:
     tuple val(meta), path(bam)

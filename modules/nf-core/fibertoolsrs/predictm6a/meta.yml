@@ -1,7 +1,5 @@
 name: "fibertoolsrs_predictm6a"
-description: Predict m6A positions using HiFi kinetics data and encode the
-  results in the MM and ML bam tags. Also adds nucleosome (nl, ns) and MTase
-  sensitive patches (al, as)
+description: Predict m6A positions using HiFi kinetics data and encode the results in the MM and ML bam tags. Also adds nucleosome (nl, ns) and MTase sensitive patches (al, as)
 keywords:
   - methylation
   - genomics
@@ -70,3 +68,17 @@ authors:
   - "@YiJin-Xiong"
 maintainers:
   - "@YiJin-Xiong"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/fibertools-rs:0.13.1--0ebd039bbcfe450d
+      build_id: bd-0ebd039bbcfe450d_1
+      scan_id: sc-0ae84bc9206646d4_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/fibertools-rs:0.13.1--ca638137a6ec6b48
+      build_id: bd-ca638137a6ec6b48_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9c/9cdc426cd9c659b3271aab8a85846bef3c8132172e4b59949054022078adf907/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/fibertoolsrs/predictm6a/.conda-lock/linux_amd64-bd-0ebd039bbcfe450d_1.txt
