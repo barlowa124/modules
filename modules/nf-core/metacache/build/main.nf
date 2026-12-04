@@ -7,8 +7,8 @@ process METACACHE_BUILD {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/metacache:2.5.0--h077b44d_0'
-        : 'quay.io/biocontainers/metacache:2.5.0--h077b44d_0'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/92/9259480f36a3af0f7a5c83781cd261741607311f0fcee346090b4576a3be005b/data'
+        : 'community.wave.seqera.io/library/metacache:2.6.0--8923cb30da862d57'}"
 
     input:
     tuple val(meta), path(genome_files, stageAs: 'genomes/*')

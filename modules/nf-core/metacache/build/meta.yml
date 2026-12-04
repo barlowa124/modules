@@ -33,8 +33,7 @@ input:
           e.g. `[ id:'sample1' ]`
     - genome_files:
         type: file
-        description: "(possibly gzipped) fasta or fastq files of full genomes, for example
-          from an NCBI assembly"
+        description: "(possibly gzipped) fasta or fastq files of full genomes, for example from an NCBI assembly"
         pattern: "*.{fna,fa,fasta,fnq,fq,fastq}{,.gz}"
         ontologies:
           - edam: "http://edamontology.org/format_1929"
@@ -98,3 +97,27 @@ authors:
   - "@Gullumluvl"
 maintainers:
   - "@Gullumluvl"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/metacache:2.6.0--8923cb30da862d57
+      build_id: bd-8923cb30da862d57_19
+      scan_id: sc-d742c585ff5ac8d5_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/metacache:2.6.0--b0caecc5a0a70eb1
+      build_id: bd-b0caecc5a0a70eb1_19
+      scan_id: sc-a545af57c2a0f6e7_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/metacache:2.6.0--608ae82af53afed9
+      build_id: bd-608ae82af53afed9_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/92/9259480f36a3af0f7a5c83781cd261741607311f0fcee346090b4576a3be005b/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/metacache:2.6.0--147d8811327874b5
+      build_id: bd-147d8811327874b5_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cc/cc79a6841e962262fee2412e638b112b8bbe23a435b38414ece6037fc4bfb04f/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/metacache/build/.conda-lock/linux_amd64-bd-8923cb30da862d57_19.txt
+    linux/arm64:
+      lock_file: modules/nf-core/metacache/build/.conda-lock/linux_arm64-bd-b0caecc5a0a70eb1_19.txt
