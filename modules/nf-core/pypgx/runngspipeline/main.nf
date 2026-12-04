@@ -6,9 +6,9 @@ process PYPGX_RUNNGSPIPELINE {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/pypgx:0.25.0--pyh7e72e81_0':
-        'quay.io/biocontainers/pypgx:0.25.0--pyh7e72e81_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2e/2e09a24fd1f6b59c4326e05acd41d4e12ff8b53e8d45b388c503fa527dd6e5aa/data'
+        : 'community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:df7653644c1270a7'}"
 
     input:
     tuple val(meta), path(vcf), path(tbi), path(coverage), path(control_stats), val(pgx_gene)

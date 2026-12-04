@@ -1,6 +1,5 @@
 name: "pypgx_preparedepthofcoverage"
-description: Prepare a depth of coverage file for all target genes with SV from
-  BAM files.
+description: Prepare a depth of coverage file for all target genes with SV from BAM files.
 keywords:
   - Pharmacogenetics
   - pypgx
@@ -70,3 +69,27 @@ authors:
   - "@jorisvansteenbrugge"
 maintainers:
   - "@jorisvansteenbrugge"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:df7653644c1270a7
+      build_id: bd-df7653644c1270a7_6
+      scan_id: sc-2116bfeeb58684e7_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:a3c8efc3e7d90bc7
+      build_id: bd-a3c8efc3e7d90bc7_6
+      scan_id: sc-2334a880a6044293_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:4efb2665cb07d31e
+      build_id: bd-4efb2665cb07d31e_6
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2e/2e09a24fd1f6b59c4326e05acd41d4e12ff8b53e8d45b388c503fa527dd6e5aa/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:5396ec8113c9ad52
+      build_id: bd-5396ec8113c9ad52_6
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/45/456842cb857f9655a35297062881ed3cae5eb4d26773da5aa96acd4d7c8ad012/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/pypgx/preparedepthofcoverage/.conda-lock/linux_amd64-bd-df7653644c1270a7_6.txt
+    linux/arm64:
+      lock_file: modules/nf-core/pypgx/preparedepthofcoverage/.conda-lock/linux_arm64-bd-a3c8efc3e7d90bc7_6.txt
