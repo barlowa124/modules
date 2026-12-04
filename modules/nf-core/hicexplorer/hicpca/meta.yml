@@ -6,8 +6,7 @@ keywords:
   - hicPCA
 tools:
   - "hicexplorer":
-      description: "Set of programs to process, analyze and visualize Hi-C and capture
-        Hi-C data"
+      description: "Set of programs to process, analyze and visualize Hi-C and capture Hi-C data"
       homepage: "https://hicexplorer.readthedocs.io"
       documentation: "https://hicexplorer.readthedocs.io"
       tool_dev_url: "https://github.com/deeptools/HiCExplorer"
@@ -81,3 +80,27 @@ authors:
   - "@jianhong"
 maintainers:
   - "@jianhong"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/hicexplorer_numpy:47dad72fab4f1881
+      build_id: bd-47dad72fab4f1881_1
+      scan_id: sc-829a9e0cfc7add14_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/hicexplorer_numpy:67619eac3de007c2
+      build_id: bd-67619eac3de007c2_1
+      scan_id: sc-bf39f24db976d74b_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/hicexplorer_numpy:c5b4f14724f41586
+      build_id: bd-c5b4f14724f41586_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/55/55448cdccfa036c0bc159c752a7e3228c0f31f57963e25df5e700927228dfc66/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/hicexplorer_numpy:61764cf631157389
+      build_id: bd-61764cf631157389_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/53/53a1fdd2cc689143565763ce1c3916922f7501d91f51e4e0b4df11f8fd87457f/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/hicexplorer/hicpca/.conda-lock/linux_amd64-bd-47dad72fab4f1881_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/hicexplorer/hicpca/.conda-lock/linux_arm64-bd-67619eac3de007c2_1.txt

@@ -6,9 +6,9 @@ process HICEXPLORER_HICPCA {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/hicexplorer:3.7.2--pyhdfd78af_1':
-        'quay.io/biocontainers/hicexplorer:3.7.2--pyhdfd78af_1' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/55/55448cdccfa036c0bc159c752a7e3228c0f31f57963e25df5e700927228dfc66/data'
+        : 'community.wave.seqera.io/library/hicexplorer_numpy:47dad72fab4f1881'}"
 
     input:
     tuple val(meta), path(matrix)
