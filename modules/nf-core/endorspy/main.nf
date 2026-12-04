@@ -6,9 +6,9 @@ process ENDORSPY {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/endorspy:1.3--hdfd78af_0':
-        'quay.io/biocontainers/endorspy:1.3--hdfd78af_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b7/b7f5997707a211dd006411b4c8b9bbe1980d57dc328c625a98210bec4f8edc24/data'
+        : 'community.wave.seqera.io/library/endorspy:1.4--2c160e3b8a476175'}"
 
     input:
     tuple val(meta), path(stats_raw), path(stats_qualityfiltered), path(stats_deduplicated)
