@@ -7,8 +7,8 @@ process LAST_DOTPLOT {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1c/1c4449f5ba5639244ad3dce879156ca57c7b58d7264e3cc9834eca08efb5d959/data'
-        : 'community.wave.seqera.io/library/last_gzip_open-fonts:92dd7f8fc3f0c4fd'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a3/a39b35c9e4c3205354c0db1b9b61627b1dc1cc4ca11b2a6b92dbcc7921a6d878/data'
+        : 'community.wave.seqera.io/library/last_gzip_open-fonts:9ba2b1723c64b95d'}"
 
     input:
     tuple val(meta), path(maf), path(annot_b)

@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "last_dotplot"
 description: Makes a dotplot (Oxford Grid) of pair-wise sequence alignments
 keywords:
@@ -28,8 +27,7 @@ input:
         ontologies: []
     - annot_b:
         type: file
-        description: Annotation file in BED, Repeamasker, genePred or AGP format
-          for the second (vertical) sequence
+        description: Annotation file in BED, Repeamasker, genePred or AGP format for the second (vertical) sequence
         pattern: "*.{bed,bed.gz,out,out.gz,rmsk.txt,rmsk.txt.gz,genePred,genePred.gz,gff,gff.gz,gtf,gtf.gz,gap.txt,gap.txt.gz}"
         ontologies: []
   - - meta2:
@@ -39,8 +37,7 @@ input:
           e.g. `[ id:'sample2', single_end:false ]`
     - annot_a:
         type: file
-        description: Annotation file in BED, Repeamasker, genePred or AGP format
-          for the first (horizontal) sequence
+        description: Annotation file in BED, Repeamasker, genePred or AGP format for the first (horizontal) sequence
         pattern: "*.{bed,bed.gz,out,out.gz,rmsk.txt,rmsk.txt.gz,genePred,genePred.gz,gff,gff.gz,gtf,gtf.gz,gap.txt,gap.txt.gz}"
         ontologies: []
   - format:
@@ -86,3 +83,27 @@ authors:
   - "@charles-plessy"
 maintainers:
   - "@charles-plessy"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/last_gzip_open-fonts:9ba2b1723c64b95d
+      build_id: bd-9ba2b1723c64b95d_1
+      scan_id: sc-af8780e340ab4574_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/last_gzip_open-fonts:2dc7cdd582351259
+      build_id: bd-2dc7cdd582351259_19
+      scan_id: sc-ec3adcb28dd0c056_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/last_gzip_open-fonts:020332f56269ff32
+      build_id: bd-020332f56269ff32_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a3/a39b35c9e4c3205354c0db1b9b61627b1dc1cc4ca11b2a6b92dbcc7921a6d878/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/last_gzip_open-fonts:de485aff0ea86fa0
+      build_id: bd-de485aff0ea86fa0_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3a2334a2c70810026458950f015d62b42eed6475df99909e227d43a8669ba575/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/last/dotplot/.conda-lock/linux_amd64-bd-9ba2b1723c64b95d_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/last/dotplot/.conda-lock/linux_arm64-bd-2dc7cdd582351259_19.txt
