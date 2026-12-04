@@ -6,9 +6,9 @@ process ULTRA_INDEX {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/mulled-v2-4b749ef583d6de806ddbf51c2d235ac8c14763c6:c2c0cd48e7ed1cf3f365b421c7389d04e6bfa812-0':
-        'quay.io/biocontainers/mulled-v2-4b749ef583d6de806ddbf51c2d235ac8c14763c6:c2c0cd48e7ed1cf3f365b421c7389d04e6bfa812-0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/66/662cc1dfc57d5b2cdf34182d884952b216cd93f3784ece00226b08c38d39cd1f/data'
+        : 'community.wave.seqera.io/library/gffutils_samtools_ultra_bioinformatics_python_sqlite:75bb40e06f8ec58b'}"
 
     input:
     tuple val(meta), path(fasta)

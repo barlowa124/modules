@@ -1,6 +1,5 @@
 name: "ultra_index"
-description: uLTRA aligner - A wrapper around minimap2 to improve small exon
-  detection - Index gtf file for reads alignment
+description: uLTRA aligner - A wrapper around minimap2 to improve small exon detection - Index gtf file for reads alignment
 keywords:
   - uLTRA
   - index
@@ -126,3 +125,17 @@ authors:
   - "@sguizard"
 maintainers:
   - "@sguizard"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/gffutils_samtools_ultra_bioinformatics_python_sqlite:75bb40e06f8ec58b
+      build_id: bd-75bb40e06f8ec58b_19
+      scan_id: sc-73ebb4e5c9089578_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/gffutils_samtools_ultra_bioinformatics_python_sqlite:5c08969488ac8475
+      build_id: bd-5c08969488ac8475_19
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/66/662cc1dfc57d5b2cdf34182d884952b216cd93f3784ece00226b08c38d39cd1f/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/ultra/index/.conda-lock/linux_amd64-bd-75bb40e06f8ec58b_19.txt
