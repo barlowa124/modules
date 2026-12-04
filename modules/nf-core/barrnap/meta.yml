@@ -68,24 +68,24 @@ maintainers:
 containers:
   docker:
     linux/amd64:
-      name: community.wave.seqera.io/library/barrnap:0.9--847dcfa21d3169b7
-      build_id: bd-847dcfa21d3169b7_1
-      scan_id: sc-f49b75556bc6158d_1
+      name: community.wave.seqera.io/library/barrnap:1.10.6--da5de39ac6f9257e
+      build_id: bd-da5de39ac6f9257e_1
+      scan_id: sc-fd7b2cbb8464722b_1
     linux/arm64:
-      name: community.wave.seqera.io/library/barrnap:0.9--0a529b1659370d24
-      build_id: bd-0a529b1659370d24_1
-      scan_id: sc-85a7e2a85e8f5192_1
+      name: community.wave.seqera.io/library/barrnap:1.10.6--655560ee22750356
+      build_id: bd-655560ee22750356_1
+      scan_id: sc-abc9ccece825e215_1
   singularity:
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/barrnap:0.9--d568abf116109f93
-      build_id: bd-d568abf116109f93_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/46/46925ba4c44fde31056890ad1af51140c91616055f8b7ac073f51db21d321e32/data
+      name: oras://community.wave.seqera.io/library/barrnap:1.10.6--af9ffb5dbe45635f
+      build_id: bd-af9ffb5dbe45635f_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/14/14135b856f0d10fda110709e09d3170af9b916f65a8b56add8cb3d728636f437/data
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/barrnap:0.9--a0c885dd73368fd4
-      build_id: bd-a0c885dd73368fd4_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/da/da80cdaeae9d56b469f16068ec5fb005373fdd22c0218fee165b09a89b9fcec7/data
+      name: oras://community.wave.seqera.io/library/barrnap:1.10.6--4692ab8127514024
+      build_id: bd-4692ab8127514024_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/be/be1f54e89c904c73b82c9571d7eb20080a8b7c25740c6020fa35a7aff3ac630b/data
   conda:
     linux/amd64:
-      lock_file: modules/nf-core/barrnap/.conda-lock/linux_amd64-bd-847dcfa21d3169b7_1.txt
+      lock_file: modules/nf-core/barrnap/.conda-lock/linux_amd64-bd-da5de39ac6f9257e_1.txt
     linux/arm64:
-      lock_file: modules/nf-core/barrnap/.conda-lock/linux_arm64-bd-0a529b1659370d24_1.txt
+      lock_file: modules/nf-core/barrnap/.conda-lock/linux_arm64-bd-655560ee22750356_1.txt

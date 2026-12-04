@@ -6,9 +6,9 @@ process BARRNAP {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/46/46925ba4c44fde31056890ad1af51140c91616055f8b7ac073f51db21d321e32/data'
-        : 'community.wave.seqera.io/library/barrnap:0.9--847dcfa21d3169b7' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/14/14135b856f0d10fda110709e09d3170af9b916f65a8b56add8cb3d728636f437/data'
+        : 'community.wave.seqera.io/library/barrnap:1.10.6--da5de39ac6f9257e'}"
 
     input:
     tuple val(meta), path(fasta), val(dbname)
